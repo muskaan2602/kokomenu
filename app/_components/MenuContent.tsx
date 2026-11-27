@@ -250,12 +250,30 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "chai") return (
     <div className="space-y-4">
       {chais.map((c: import("@/app/_lib/menuData").ChaiItem) => (
-        <DrinkSimpleCard key={c.name} name={c.name} description={c.description} price={c.price} image={c.image} BROWN={BROWN} />
+        <div key={c.name} className="relative overflow-hidden rounded-2xl"
+             style={{ background: `linear-gradient(145deg, ${BROWN.bgMid} 0%, ${BROWN.bg} 60%, ${BROWN.bgDeep} 100%)`, border: `1px solid ${BROWN.border}80`, boxShadow: `0 8px 28px rgba(0,0,0,0.45)` }}>
+          <div className="flex">
+            <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
+              <Image src={c.image} alt={c.name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+            </div>
+            <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
+              <div>
+                <div className="inline-block px-3 py-1.5 rounded-lg mb-2"
+                     style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 10px rgba(0,0,0,0.35)" }}>
+                  <h3 className="font-black text-sm leading-none tracking-wide" style={{ color: BROWN.bgDeep }}>{c.name}</h3>
+                </div>
+                <p className="text-xs leading-relaxed mt-1" style={{ color: BROWN.text }}>{c.description}</p>
+              </div>
+              <div className="mt-3 inline-block">
+                <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{c.price}</span>
+                <span className="text-xs font-semibold ml-1" style={{ color: BROWN.muted }}>(2 cups)</span>
+                <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
+              </div>
+            </div>
+          </div>
+        </div>
       ))}
-      <div className="mt-2 rounded-xl p-3 flex items-center gap-2" style={{ background: `linear-gradient(135deg, ${BROWN.bgDeep}, ${BROWN.bgMid}60)`, border: `1px solid ${BROWN.border}50` }}>
-        <span style={{ color: BROWN.beige }}>✦</span>
-        <p className="text-xs" style={{ color: BROWN.text }}>Price is for <span className="font-bold" style={{ color: BROWN.beige }}>2 cups</span></p>
-      </div>
     </div>
   );
 
