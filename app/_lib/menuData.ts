@@ -88,10 +88,10 @@ export const menuCategories: MenuCategory[] = [
     title: "Cafe Frappe",
     icon: "🥤",
     items: [
-      { name: "Cafe Frappe",     description: "Rich coffee, chilled milk, ice & a creamy blend. Smooth, bold & refreshing.",        price: 139, image: "/drinks/cafe_frappe.jpg"          },
+      { name: "Cafe Frappe",     description: "Rich coffee, chilled milk, ice & a creamy blend. Smooth, bold & refreshing.",        price: 139, image: "/drinks/cafe_frappe_new.jpg"      },
       { name: "Iced Latte",      description: "Smooth espresso, chilled milk & ice. Light, balanced & refreshing.",                price: 139, image: "/drinks/iced_latte_new.jpg"       },
-      { name: "Iced Mocha",      description: "Espresso, chocolate, chilled milk & ice. Rich, creamy & indulgent.",                price: 149, image: "/drinks/iced_mocha.jpg"           },
-      { name: "Brownie Frappe",  description: "Rich brownie, chocolate, coffee, chilled milk & ice. Creamy, fudgy & irresistible.", price: 179, image: "/drinks/brownie_frappe.jpg"      },
+      { name: "Iced Mocha",      description: "Espresso, chocolate, chilled milk & ice. Rich, creamy & indulgent.",                price: 149, image: "/drinks/iced_mocha_new.jpg"       },
+      { name: "Brownie Frappe",  description: "Rich brownie, chocolate, coffee, chilled milk & ice. Creamy, fudgy & irresistible.", price: 179, image: "/drinks/brownie_frappe_new.jpg"    },
     ],
     flavourNote: "Vanilla · Hazelnut · Caramel · Rose Pistachio · Irish · Roasted Hazelnut · Tiramisu · Cheese Cake",
   },
