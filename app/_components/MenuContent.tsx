@@ -7,17 +7,16 @@ import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burge
 
 // Brown from the actual menu images: #7B4A2D warm medium chocolate
 const BROWN = {
-  bg:       "#5C3317",   // base bg — matches menu card background
-  bgDeep:   "#3E2008",   // deep bg
-  bgMid:    "#6B3D1E",   // mid tone
-  border:   "#8B5A2B",   // border
-  accent:   "#A0693A",   // lighter accent
-  beige:    "#F0DDB8",   // main beige — headline, name boxes
-  beigeAlt: "#E8CFA0",   // slightly warmer beige
-  text:     "#C8A87A",   // body text on dark bg
-  muted:    "#8B6344",   // muted text
+  bg:       "#5C3317",
+  bgDeep:   "#3E2008",
+  bgMid:    "#6B3D1E",
+  border:   "#8B5A2B",
+  accent:   "#A0693A",
+  beige:    "#F0DDB8",
+  beigeAlt: "#E8CFA0",
+  text:     "#C8A87A",
+  muted:    "#8B6344",
 };
-
 
 const TAG_COLORS: Record<string, { bg: string; text: string }> = {
   Popular:    { bg: "#78350f", text: "#fcd34d" },
@@ -27,12 +26,129 @@ const TAG_COLORS: Record<string, { bg: string; text: string }> = {
   New:        { bg: "#064e3b", text: "#6ee7b7" },
 };
 
+// All categories with their preview images
+const ALL_CATEGORIES = [
+  { id: "hot-coffee",   label: "Hot Coffee",   icon: "☕", image: "/drinks/cappuccino.jpg"         },
+  { id: "cafe-frappe",  label: "Cafe Frappe",  icon: "🥤", image: "/drinks/cafe_frappe.jpg"         },
+  { id: "matcha",       label: "Matcha",       icon: "🍵", image: "/drinks/matcha_latte.jpg"        },
+  { id: "ice-tea",      label: "Ice Tea",      icon: "🍋", image: "/drinks/peach_iced_tea.jpg"      },
+  { id: "chai",         label: "Chai",         icon: "🍵", image: "/chai/masala_chai.jpg"           },
+  { id: "mocktails",    label: "Mocktails",    icon: "🍹", image: "/mockatails/blueberry.jpg"       },
+  { id: "shakes",       label: "Shakes",       icon: "🥤", image: "/shakes/oreo_shake.jpg"          },
+  { id: "wraps",        label: "Wraps",        icon: "🌯", image: "/wraps/paneer_tikka.jpg"         },
+  { id: "subs",         label: "Subs",         icon: "🥖", image: "/subs/pesto_sub_new.jpg"         },
+  { id: "pizzas",       label: "Pizzas",       icon: "🍕", image: "/pizzas/margherita_pizza.jpg"    },
+  { id: "burgers",      label: "Burgers",      icon: "🍔", image: "/burgers/crispy_chicken_burger.jpg" },
+  { id: "salads",       label: "Salads",       icon: "🥗", image: "/salads/paneer_salad.jpg"        },
+  { id: "sandwiches",   label: "Sandwiches",   icon: "🥪", image: "/sandwich/paneer_sandwich.jpg"   },
+  { id: "pasta",        label: "Pasta",        icon: "🍝", image: "/pasta/pesto_pasta.jpg"          },
+  { id: "sides",        label: "Sides",        icon: "🍟", image: "/sides/cheesy_fries.jpg"         },
+  { id: "desserts",     label: "Desserts",     icon: "🍰", image: "/desserts/lotus_biscoff_cheesecake.jpg" },
+];
+
+// ── CATEGORY LANDING PAGE ──
+function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
+  tableNumber: number | null;
+  isValidTable: boolean;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <main className="min-h-screen" style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep} 0%, ${BROWN.bg} 40%, #7B4A2D 70%, ${BROWN.bgDeep} 100%)` }}>
+      {/* Ambient orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[250px] rounded-full opacity-25"
+             style={{ background: `radial-gradient(ellipse, ${BROWN.accent} 0%, transparent 65%)`, filter: "blur(60px)" }} />
+      </div>
+
+      <div className="relative z-10 max-w-xl mx-auto px-4 pt-10 pb-16"
+           style={{ borderLeft: `1px solid ${BROWN.border}50`, borderRight: `1px solid ${BROWN.border}50`, minHeight: "100vh" }}>
+
+        {/* Header */}
+        <div className="text-center mb-8">
+          {/* Logo */}
+          <div className="flex justify-center mb-4">
+            <div className="relative w-20 h-20">
+              <Image src="/logo.png" alt="Koko Cafe" fill className="object-contain rounded-full" sizes="80px"
+                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+            </div>
+          </div>
+          <p style={{ color: BROWN.muted }} className="text-[11px] tracking-[0.35em] uppercase mb-1">Welcome to</p>
+          <h1 className="text-4xl font-black tracking-tight" style={{ color: BROWN.beige }}>Koko</h1>
+          <p className="text-sm font-bold tracking-[0.15em] uppercase" style={{ color: BROWN.beigeAlt }}>Cafe &amp; Bakers</p>
+
+          {isValidTable && (
+            <div className="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full"
+                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})` }}>
+              <span className="text-sm font-black" style={{ color: BROWN.bgDeep }}>Table {tableNumber}</span>
+            </div>
+          )}
+
+          {/* Divider */}
+          <div className="flex items-center gap-3 mt-5">
+            <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${BROWN.border})` }} />
+            <span className="text-[10px] tracking-[0.4em] uppercase font-bold" style={{ color: BROWN.accent }}>What would you like?</span>
+            <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${BROWN.border})` }} />
+          </div>
+        </div>
+
+        {/* Category Grid */}
+        <div className="grid grid-cols-2 gap-3">
+          {ALL_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => onSelect(cat.id)}
+              className="relative overflow-hidden rounded-2xl text-left transition-transform active:scale-95"
+              style={{
+                background: `linear-gradient(145deg, ${BROWN.bgMid}, ${BROWN.bgDeep})`,
+                border: `1px solid ${BROWN.border}80`,
+                boxShadow: `0 4px 20px rgba(0,0,0,0.4)`,
+                height: "130px",
+              }}
+            >
+              {/* Background image */}
+              <div className="absolute inset-0">
+                <Image src={cat.image} alt={cat.label} fill className="object-cover opacity-40" sizes="200px" />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${BROWN.bgDeep} 0%, rgba(62,32,8,0.5) 60%, transparent 100%)` }} />
+              </div>
+
+              {/* Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-3">
+                <div className="inline-block px-2.5 py-1 rounded-lg mb-1"
+                     style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})` }}>
+                  <span className="text-xs font-black tracking-wide" style={{ color: BROWN.bgDeep }}>{cat.label}</span>
+                </div>
+              </div>
+
+              {/* Icon top right */}
+              <div className="absolute top-2.5 right-3 text-2xl">{cat.icon}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
 export default function MenuContent() {
   const searchParams = useSearchParams();
   const tableParam = searchParams.get("table");
   const tableNumber = tableParam ? parseInt(tableParam, 10) : null;
   const isValidTable = tableNumber !== null && tableNumber >= 1 && tableNumber <= 8;
   const [activeCategory, setActiveCategory] = useState(menuCategories[0].id);
+  const [showLanding, setShowLanding] = useState(true);
+
+  const handleCategorySelect = (id: string) => {
+    setShowLanding(false);
+    setActiveCategory(id);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  if (showLanding) {
+    return <CategoryLanding tableNumber={tableNumber} isValidTable={isValidTable} onSelect={handleCategorySelect} />;
+  }
 
   return (
     <main
@@ -112,6 +228,12 @@ export default function MenuContent() {
         <div className="flex items-start justify-between">
           {/* ── LOGO + BRANDING ── */}
           <div className="flex items-center gap-3">
+            {/* Back button */}
+            <button onClick={() => setShowLanding(true)}
+              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+              style={{ background: BROWN.bgMid, border: `1px solid ${BROWN.border}` }}>
+              <span style={{ color: BROWN.beige }} className="text-sm font-bold">←</span>
+            </button>
             {/* Logo circle */}
             <div className="relative w-16 h-16 shrink-0">
               <Image
