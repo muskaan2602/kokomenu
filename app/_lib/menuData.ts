@@ -216,7 +216,6 @@ export const pastas: PastaItem[] = [
   { name: "Mix Sauce Pasta", description: "A rich blend of red & white sauce tossed with veggies & herbs.",                  price: 229, image: "/pasta/mix_sauce_pasta.jpg"    },
   { name: "Makhni Pasta",    description: "Desi twist — pasta in a rich, spiced butter tomato makhni sauce.",                price: 229, image: "/pasta/makhni_pasta.jpg"       },
   { name: "Mushroom Pasta",  description: "Earthy sautéed mushrooms in a creamy garlic sauce with herbs.",                   price: 249, image: "/pasta/mushroom_pasta.jpg"     },
-  { name: "Chef Special",    description: "Chef's secret sauce with chicken, veggies & a signature seasoning blend.",        price: 249, image: "/pasta/chef_special_pasta.jpg" },
   { name: "Pesto Pasta",     description: "Fresh basil pesto tossed with pasta, pine nuts & parmesan.",                      price: 259, image: "/pasta/pesto_pasta.jpg"        },
 ];
 
