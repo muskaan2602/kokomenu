@@ -35,7 +35,7 @@ export interface MenuCategory {
 export const wraps: WrapItem[] = [
   { name: "Aloo Patty Wrap",          description: "Crispy potato patty with chutneys, onions & fresh herbs.",                          regular: 149, jumbo: 169, image: "/wraps/Aloo_Tikki_Wrap.jpg",          isVeg: true  },
   { name: "Veggie Patty Wrap",        description: "Juicy veggie patty loaded with fresh greens and house sauce.",                      regular: 149, jumbo: 169, image: "/wraps/veggie_patty.jpg",              isVeg: true  },
-  { name: "Paneer Tikka Wrap",        description: "Smoky grilled paneer with tandoori spices, onions & mint chutney.",                 regular: 159, jumbo: 179, image: "/wraps/paneer_tikka.jpg",              isVeg: true  },
+  { name: "Paneer Tandoori Wrap",        description: "Smoky grilled paneer with tandoori spices, onions & mint chutney.",                 regular: 159, jumbo: 179, image: "/wraps/paneer_tikka.jpg",              isVeg: true  },
   { name: "Paneer Peri Peri Wrap",    description: "Spiced paneer with fiery peri peri sauce, lettuce & fresh veggies.",               regular: 159, jumbo: 179, image: "/wraps/paneer_periperi.jpg",            isVeg: true  },
   { name: "Falafel Patty Wrap",       description: "Crispy falafel with hummus, pickles, lettuce & tahini drizzle.",                   regular: 169, jumbo: 189, image: "/wraps/falafal_wrap.jpg",               isVeg: true  },
   { name: "Hara Bhara Patty Wrap",    description: "Wholesome green patty with spinach, peas & mint mayo.",                            regular: 169, jumbo: 199, image: "/wraps/hara_bhara.jpg",                 isVeg: true  },
