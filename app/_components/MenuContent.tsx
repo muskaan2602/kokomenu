@@ -109,8 +109,8 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
             >
               {/* Background image */}
               <div className="absolute inset-0">
-                <Image src={cat.image} alt={cat.label} fill className="object-cover opacity-40" sizes="200px" />
-                <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${BROWN.bgDeep} 0%, rgba(62,32,8,0.5) 60%, transparent 100%)` }} />
+                <Image src={cat.image} alt={cat.label} fill className="object-cover opacity-70" sizes="200px" />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${BROWN.bgDeep} 0%, rgba(62,32,8,0.3) 50%, transparent 100%)` }} />
               </div>
 
               {/* Content */}
@@ -137,6 +137,7 @@ export default function MenuContent() {
   const tableNumber = tableParam ? parseInt(tableParam, 10) : null;
   const isValidTable = tableNumber !== null && tableNumber >= 1 && tableNumber <= 8;
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const { addItem } = useCart();
 
   if (!activeCategory) {
     return (
@@ -199,7 +200,7 @@ export default function MenuContent() {
       {/* ── CATEGORY CONTENT ── */}
       <div className="relative z-10 max-w-xl mx-auto px-4 pt-6 pb-20"
            style={{ borderLeft: `1px solid ${BROWN.border}50`, borderRight: `1px solid ${BROWN.border}50` }}>
-        <CategorySection id={activeCategory} BROWN={BROWN} />
+        <CategorySection id={activeCategory} BROWN={BROWN} addItem={addItem} />
       </div>
 
       {/* Footer */}
@@ -209,12 +210,15 @@ export default function MenuContent() {
           Koko Cafe &amp; Bakers ☕
         </p>
       </footer>
+
+      {/* Cart Drawer */}
+      <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} />
     </main>
   );
 }
 
 // ── CATEGORY SECTION — renders only the selected category ──
-function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, string> }) {
+function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<string, string>; addItem: (item: { name: string; price: number | null; category: string }) => void }) {
   const { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burgers, salads, sandwiches, pastas, sides, desserts, chais } = require("@/app/_lib/menuData");
 
   // ── HOT COFFEE / CAFE FRAPPE / MATCHA / ICE TEA ──
@@ -223,7 +227,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
     return (
       <div className="space-y-4">
         {drinkCat.items.map((item: import("@/app/_lib/menuData").MenuItem) => (
-          <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} />
+          <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
         ))}
         {drinkCat.flavourNote && (
           <div className="mt-4 rounded-xl p-4" style={{ background: `linear-gradient(135deg, ${BROWN.bgDeep}, ${BROWN.bgMid}60)`, border: `1px solid ${BROWN.border}50` }}>
@@ -283,7 +287,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "mocktails") return (
     <div className="space-y-4">
       {[...mocktails].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((item: import("@/app/_lib/menuData").MocktailItem) => (
-        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} />
+        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
       ))}
     </div>
   );
@@ -292,7 +296,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "shakes") return (
     <div className="space-y-4">
       {[...shakes].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((item: import("@/app/_lib/menuData").ShakeItem) => (
-        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} />
+        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
       ))}
     </div>
   );
@@ -308,11 +312,11 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}>
         <span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg
       </p>
-      <div className="space-y-4 mb-6">{[...wraps].filter((w: {isVeg:boolean}) => w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...wraps].filter((w: {isVeg:boolean}) => w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}>
         <span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg
       </p>
-      <div className="space-y-4">{[...wraps].filter((w: {isVeg:boolean}) => !w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...wraps].filter((w: {isVeg:boolean}) => !w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
     </div>
   );
 
@@ -320,9 +324,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "subs") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...subs].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...subs].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...subs].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...subs].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
     </div>
   );
 
@@ -330,9 +334,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "pizzas") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
     </div>
   );
 
@@ -340,9 +344,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "burgers") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...burgers].filter((b: {isVeg:boolean}) => b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...burgers].filter((b: {isVeg:boolean}) => b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...burgers].filter((b: {isVeg:boolean}) => !b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...burgers].filter((b: {isVeg:boolean}) => !b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
     </div>
   );
 
@@ -350,9 +354,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "salads") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...salads].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...salads].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...salads].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...salads].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
@@ -360,9 +364,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "sandwiches") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...sandwiches].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...sandwiches].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...sandwiches].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...sandwiches].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
@@ -371,7 +375,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
     <div>
       <div className="space-y-4">
         {[...pastas].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PastaItem) => (
-          <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} />
+          <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />
         ))}
       </div>
       <div className="mt-4 rounded-xl p-4 flex items-center gap-3" style={{ background: `linear-gradient(135deg, ${BROWN.bgDeep}, ${BROWN.bgMid}60)`, border: `1px solid ${BROWN.border}50` }}>
@@ -389,9 +393,9 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "sides") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...sides].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4 mb-6">{[...sides].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...sides].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} />)}</div>
+      <div className="space-y-4">{[...sides].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
@@ -399,7 +403,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
   if (id === "desserts") return (
     <div className="space-y-4">
       {[...desserts].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((d: import("@/app/_lib/menuData").DessertItem) => (
-        <DrinkSimpleCard key={d.name} name={d.name} description={d.description} price={d.price} image={d.image} BROWN={BROWN} />
+        <DrinkSimpleCard key={d.name} name={d.name} description={d.description} price={d.price} image={d.image} BROWN={BROWN} onAdd={() => addItem({ name: d.name, price: d.price, category: id })} />
       ))}
     </div>
   );
@@ -408,7 +412,7 @@ function CategorySection({ id, BROWN }: { id: string; BROWN: Record<string, stri
 }
 
 // ── WRAP CARD COMPONENT ──
-function WrapCard({ wrap, BROWN }: { wrap: import("@/app/_lib/menuData").WrapItem; BROWN: Record<string, string> }) {
+function WrapCard({ wrap, BROWN, onAdd }: { wrap: import("@/app/_lib/menuData").WrapItem; BROWN: Record<string, string>; onAdd?: (size: string, price: number) => void }) {
   return (
     <div
       className="relative overflow-hidden rounded-2xl"
@@ -461,41 +465,38 @@ function WrapCard({ wrap, BROWN }: { wrap: import("@/app/_lib/menuData").WrapIte
             </p>
           </div>
 
-          {/* Two size prices */}
-          <div className="mt-3 flex items-end gap-4">
+          {/* Two size prices + Add buttons */}
+          <div className="mt-3 flex items-end gap-3">
             {/* Regular */}
-            <div>
-              <p className="text-[10px] font-semibold tracking-wide uppercase mb-0.5" style={{ color: BROWN.muted }}>
-                Regular
-              </p>
+            <div className="flex-1">
+              <p className="text-[10px] font-semibold tracking-wide uppercase mb-0.5" style={{ color: BROWN.muted }}>Regular</p>
               {wrap.regular !== null ? (
-                <div className="inline-block">
-                  <span className="text-lg font-black" style={{ color: BROWN.beige }}>₹{wrap.regular}</span>
-                  <div className="h-[2px] rounded-full mt-0.5"
-                       style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
-                </div>
-              ) : (
-                <span className="text-xs italic" style={{ color: BROWN.muted }}>—</span>
-              )}
+                <button onClick={() => onAdd && onAdd(`${wrap.name} (Regular)`, wrap.regular!)}
+                  className="inline-flex items-center gap-1.5 transition-transform active:scale-95">
+                  <div className="inline-block">
+                    <span className="text-lg font-black" style={{ color: BROWN.beige }}>₹{wrap.regular}</span>
+                    <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
+                  </div>
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center font-black text-sm"
+                        style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>+</span>
+                </button>
+              ) : <span className="text-xs italic" style={{ color: BROWN.muted }}>—</span>}
             </div>
-
-            {/* Divider */}
             <div className="w-px h-8 mb-1" style={{ background: `${BROWN.border}60` }} />
-
             {/* Jumbo */}
-            <div>
-              <p className="text-[10px] font-semibold tracking-wide uppercase mb-0.5" style={{ color: BROWN.muted }}>
-                Jumbo
-              </p>
+            <div className="flex-1">
+              <p className="text-[10px] font-semibold tracking-wide uppercase mb-0.5" style={{ color: BROWN.muted }}>Jumbo</p>
               {wrap.jumbo !== null ? (
-                <div className="inline-block">
-                  <span className="text-lg font-black" style={{ color: BROWN.beige }}>₹{wrap.jumbo}</span>
-                  <div className="h-[2px] rounded-full mt-0.5"
-                       style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
-                </div>
-              ) : (
-                <span className="text-xs italic" style={{ color: BROWN.muted }}>—</span>
-              )}
+                <button onClick={() => onAdd && onAdd(`${wrap.name} (Jumbo)`, wrap.jumbo!)}
+                  className="inline-flex items-center gap-1.5 transition-transform active:scale-95">
+                  <div className="inline-block">
+                    <span className="text-lg font-black" style={{ color: BROWN.beige }}>₹{wrap.jumbo}</span>
+                    <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
+                  </div>
+                  <span className="w-6 h-6 rounded-full flex items-center justify-center font-black text-sm"
+                        style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>+</span>
+                </button>
+              ) : <span className="text-xs italic" style={{ color: BROWN.muted }}>—</span>}
             </div>
           </div>
         </div>
@@ -509,7 +510,7 @@ function WrapCard({ wrap, BROWN }: { wrap: import("@/app/_lib/menuData").WrapIte
 }
 
 // ── SUB CARD COMPONENT ──
-function SubCard({ sub, BROWN }: { sub: import("@/app/_lib/menuData").SubItem; BROWN: Record<string, string> }) {
+function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").SubItem; BROWN: Record<string, string>; onAdd?: () => void }) {
   return (
     <div
       className="relative overflow-hidden rounded-2xl"
@@ -563,19 +564,19 @@ function SubCard({ sub, BROWN }: { sub: import("@/app/_lib/menuData").SubItem; B
           </div>
 
           {/* Price with beige underline */}
-          <div className="mt-3">
+          <div className="mt-3 flex items-end justify-between">
             {sub.price !== null ? (
               <div className="inline-block">
-                <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>
-                  ₹{sub.price}
-                </span>
-                <div
-                  className="h-[2px] rounded-full mt-0.5"
-                  style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }}
-                />
+                <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{sub.price}</span>
+                <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
               </div>
             ) : (
               <span className="text-xs italic" style={{ color: BROWN.muted }}>Price on request</span>
+            )}
+            {onAdd && (
+              <button onClick={onAdd}
+                className="w-8 h-8 rounded-full flex items-center justify-center font-black text-lg transition-transform active:scale-90"
+                style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>+</button>
             )}
           </div>
         </div>
@@ -589,12 +590,13 @@ function SubCard({ sub, BROWN }: { sub: import("@/app/_lib/menuData").SubItem; B
 }
 
 // ── SIMPLE DRINK CARD (Mocktails & Shakes) ──
-function DrinkSimpleCard({ name, description, price, image, BROWN }: {
+function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
   name: string;
   description: string;
   price: number | null;
   image: string;
   BROWN: Record<string, string>;
+  onAdd?: () => void;
 }) {
   return (
     <div
@@ -625,15 +627,24 @@ function DrinkSimpleCard({ name, description, price, image, BROWN }: {
             </div>
             <p className="text-xs leading-relaxed line-clamp-2 mt-1" style={{ color: BROWN.text }}>{description}</p>
           </div>
-          <div className="mt-3 inline-block">
-            {price !== null ? (
-              <>
-                <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
-                <div className="h-[2px] rounded-full mt-0.5"
-                     style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
-              </>
-            ) : (
-              <span className="text-xs italic" style={{ color: BROWN.muted }}>Price on request</span>
+          <div className="mt-3 flex items-end justify-between">
+            <div className="inline-block">
+              {price !== null ? (
+                <>
+                  <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
+                  <div className="h-[2px] rounded-full mt-0.5"
+                       style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
+                </>
+              ) : (
+                <span className="text-xs italic" style={{ color: BROWN.muted }}>Price on request</span>
+              )}
+            </div>
+            {onAdd && (
+              <button onClick={onAdd}
+                className="w-8 h-8 rounded-full flex items-center justify-center font-black text-lg transition-transform active:scale-90"
+                style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>
+                +
+              </button>
             )}
           </div>
         </div>
@@ -645,8 +656,8 @@ function DrinkSimpleCard({ name, description, price, image, BROWN }: {
 }
 
 // ── VEG/NON-VEG CARD (Pizzas & Burgers) ──
-function VegNonVegCard({ name, description, price, image, isVeg, BROWN }: {
-  name: string; description: string; price: number; image: string; isVeg: boolean; BROWN: Record<string, string>;
+function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }: {
+  name: string; description: string; price: number; image: string; isVeg: boolean; BROWN: Record<string, string>; onAdd?: () => void;
 }) {
   return (
     <div className="relative overflow-hidden rounded-2xl"
@@ -668,9 +679,18 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN }: {
             </div>
             <p className="text-xs leading-relaxed line-clamp-2 mt-1" style={{ color: BROWN.text }}>{description}</p>
           </div>
-          <div className="mt-3 inline-block">
-            <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
-            <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
+          <div className="mt-3 flex items-end justify-between">
+            <div className="inline-block">
+              <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
+              <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
+            </div>
+            {onAdd && (
+              <button onClick={onAdd}
+                className="w-8 h-8 rounded-full flex items-center justify-center font-black text-lg transition-transform active:scale-90"
+                style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>
+                +
+              </button>
+            )}
           </div>
         </div>
       </div>
