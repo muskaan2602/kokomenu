@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burgers, salads, sandwiches, pastas, pastaAddOn, sides, desserts, chais } from "@/app/_lib/menuData";
+import { useCart } from "@/app/_lib/CartContext";
+import CartDrawer from "@/app/_components/CartDrawer";
 
 // Brown from the actual menu images: #7B4A2D warm medium chocolate
 const BROWN = {

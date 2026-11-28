@@ -141,17 +141,17 @@ export const mocktails: MocktailItem[] = [
 
 // ── SHAKES — sorted low→high ──
 export const shakes: ShakeItem[] = [
-  { name: "Oreo Shake",           description: "Thick creamy shake loaded with crushed Oreo cookies.",                           price: 139, image: "/shakes/oreo_shake.jpg"           },
-  { name: "Banoffee Shake",       description: "Banana & toffee blended into a dreamy creamy shake.",                            price: 149, image: "/shakes/banoffee_shake.jpg"       },
-  { name: "Bubblegum Shake",      description: "Fun pastel bubblegum shake, sweet & playful.",                                   price: 149, image: "/shakes/bubblegum_shake.jpg"      },
-  { name: "Iced Chocolate Shake", description: "Classic rich chocolate shake served cold & thick.",                              price: 149, image: "/shakes/iced_chocolate_shake.jpg" },
-  { name: "Kit Kat Shake",        description: "Creamy shake with crunchy Kit Kat pieces blended in.",                           price: 159, image: "/shakes/kitkat_shake.jpg"         },
-  { name: "Mango Colada Shake",   description: "Tropical mango with a creamy colada twist.",                                     price: 159, image: "/shakes/mango_colada_shake.jpg"   },
-  { name: "Mix Berry Shake",      description: "A blend of fresh berries in a thick, fruity shake.",                             price: 179, image: "/shakes/mix_berry_shake.jpg"      },
-  { name: "Strawberry Shake",     description: "Classic thick strawberry shake, sweet & creamy.",                                price: 179, image: "/shakes/strawberry_shake.jpg"     },
-  { name: "Nutella Shake",        description: "Rich & indulgent Nutella hazelnut chocolate shake.",                              price: 199, image: "/shakes/nutella_shake.jpg"        },
-  { name: "Lotus Biscoff Shake",  description: "Velvety shake with caramelised Lotus Biscoff crunch.",                           price: 199, image: "/shakes/lotus_biscoff_shake.jpg"  },
-  { name: "Dubai Kunafa Shake",   description: "Inspired by viral Dubai chocolate kunafa — rich & indulgent.",                   price: 199, image: "/shakes/dubai_kunafa_shake.jpg"   },
+  { name: "Oreo Shake",           description: "Thick creamy shake loaded with crushed Oreo cookies.",                           price: 139, image: "/shakes/oreo_shake_new.jpg"           },
+  { name: "Banoffee Shake",       description: "Banana & toffee blended into a dreamy creamy shake.",                            price: 149, image: "/shakes/banoffee_shake_new.jpg"       },
+  { name: "Bubblegum Shake",      description: "Fun pastel bubblegum shake, sweet & playful.",                                   price: 149, image: "/shakes/bubblegum_shake_new.jpg"      },
+  { name: "Iced Chocolate Shake", description: "Classic rich chocolate shake served cold & thick.",                              price: 149, image: "/shakes/iced_chocolate_shake_new.jpg" },
+  { name: "Kit Kat Shake",        description: "Creamy shake with crunchy Kit Kat pieces blended in.",                           price: 159, image: "/shakes/kitkat_shake_new.jpg"         },
+  { name: "Mango Colada Shake",   description: "Tropical mango with a creamy colada twist.",                                     price: 159, image: "/shakes/mango_colada_shake_new.jpg"   },
+  { name: "Mix Berry Shake",      description: "A blend of fresh berries in a thick, fruity shake.",                             price: 179, image: "/shakes/mix_berry_shake_new.jpg"      },
+  { name: "Strawberry Shake",     description: "Classic thick strawberry shake, sweet & creamy.",                                price: 179, image: "/shakes/strawberry_shake_new.jpg"     },
+  { name: "Nutella Shake",        description: "Rich & indulgent Nutella hazelnut chocolate shake.",                              price: 199, image: "/shakes/nutella_shake_new.jpg"        },
+  { name: "Lotus Biscoff Shake",  description: "Velvety shake with caramelised Lotus Biscoff crunch.",                           price: 199, image: "/shakes/lotus_biscoff_shake_new.jpg"  },
+  { name: "Dubai Kunafa Shake",   description: "Inspired by viral Dubai chocolate kunafa — rich & indulgent.",                   price: 199, image: "/shakes/dubai_kunafa_shake_new.jpg"   },
 ];
 
 export interface PizzaItem    { name: string; description: string; price: number; image: string; isVeg: boolean; }

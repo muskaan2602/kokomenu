@@ -1,0 +1,168 @@
+"use client";
+
+import { useState } from "react";
+import { useCart } from "@/app/_lib/CartContext";
+import { supabase } from "@/app/_lib/supabase";
+
+const BROWN = {
+  bg: "#5C3317", bgDeep: "#3E2008", bgMid: "#6B3D1E",
+  border: "#8B5A2B", beige: "#F0DDB8", beigeAlt: "#E8CFA0",
+  text: "#C8A87A", muted: "#8B6344",
+};
+
+interface CartDrawerProps {
+  tableNumber: number | null;
+  isValidTable: boolean;
+}
+
+export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProps) {
+  const { items, note, setNote, removeItem, updateQty, clearCart, totalItems, totalPrice } = useCart();
+  const [open, setOpen] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const placeOrder = async () => {
+    if (!isValidTable || items.length === 0) return;
+    setPlacing(true);
+    const { error } = await supabase.from("orders").insert({
+      table_number: tableNumber,
+      items,
+      note: note || null,
+      status: "pending",
+    });
+    setPlacing(false);
+    if (!error) {
+      setSuccess(true);
+      clearCart();
+      setTimeout(() => { setSuccess(false); setOpen(false); }, 3000);
+    } else {
+      alert("Failed to place order. Please try again.");
+    }
+  };
+
+  return (
+    <>
+      {/* Floating cart button */}
+      {totalItems > 0 && (
+        <button
+          onClick={() => setOpen(true)}
+          className="fixed bottom-6 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-full shadow-2xl transition-transform active:scale-95"
+          style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: `0 4px 24px rgba(212,169,106,0.5)` }}
+        >
+          <span className="text-lg">🛒</span>
+          <span className="font-black text-sm" style={{ color: BROWN.bgDeep }}>
+            {totalItems} {totalItems === 1 ? "item" : "items"} · ₹{totalPrice}
+          </span>
+        </button>
+      )}
+
+      {/* Drawer overlay */}
+      {open && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
+
+          {/* Drawer */}
+          <div className="relative z-10 max-w-xl w-full mx-auto rounded-t-3xl overflow-hidden"
+               style={{ background: `linear-gradient(170deg, ${BROWN.bgMid}, ${BROWN.bgDeep})`, border: `1px solid ${BROWN.border}`, maxHeight: "85vh" }}>
+
+            {/* Handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full" style={{ background: BROWN.border }} />
+            </div>
+
+            <div className="overflow-y-auto px-4 pb-6" style={{ maxHeight: "calc(85vh - 60px)" }}>
+              {/* Header */}
+              <div className="flex items-center justify-between py-3 mb-4">
+                <h2 className="text-xl font-black" style={{ color: BROWN.beige }}>Your Order</h2>
+                <button onClick={() => setOpen(false)} className="text-2xl" style={{ color: BROWN.muted }}>✕</button>
+              </div>
+
+              {success ? (
+                <div className="text-center py-12">
+                  <div className="text-5xl mb-4">✅</div>
+                  <h3 className="text-xl font-black mb-2" style={{ color: BROWN.beige }}>Order Placed!</h3>
+                  <p className="text-sm" style={{ color: BROWN.text }}>We'll bring it to Table {tableNumber} shortly.</p>
+                </div>
+              ) : (
+                <>
+                  {/* Items */}
+                  <div className="space-y-3 mb-4">
+                    {items.map(item => (
+                      <div key={item.name} className="flex items-center gap-3 p-3 rounded-xl"
+                           style={{ background: BROWN.bg, border: `1px solid ${BROWN.border}50` }}>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold text-sm truncate" style={{ color: BROWN.beige }}>{item.name}</p>
+                          <p className="text-xs" style={{ color: BROWN.muted }}>
+                            {item.price ? `₹${item.price} each` : "Price on request"}
+                          </p>
+                        </div>
+                        {/* Qty controls */}
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => updateQty(item.name, item.quantity - 1)}
+                            className="w-7 h-7 rounded-full flex items-center justify-center font-black text-sm"
+                            style={{ background: BROWN.bgMid, color: BROWN.beige }}>−</button>
+                          <span className="font-black text-sm w-5 text-center" style={{ color: BROWN.beige }}>{item.quantity}</span>
+                          <button onClick={() => updateQty(item.name, item.quantity + 1)}
+                            className="w-7 h-7 rounded-full flex items-center justify-center font-black text-sm"
+                            style={{ background: BROWN.bgMid, color: BROWN.beige }}>+</button>
+                        </div>
+                        {/* Price */}
+                        <div className="text-right w-14 shrink-0">
+                          <p className="font-black text-sm" style={{ color: BROWN.beige }}>
+                            {item.price ? `₹${item.price * item.quantity}` : "—"}
+                          </p>
+                        </div>
+                        {/* Remove */}
+                        <button onClick={() => removeItem(item.name)} style={{ color: BROWN.muted }} className="text-sm pl-1">✕</button>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Note */}
+                  <div className="mb-4">
+                    <label className="text-xs font-semibold tracking-wide uppercase mb-1.5 block" style={{ color: BROWN.muted }}>
+                      Special Instructions (optional)
+                    </label>
+                    <textarea
+                      value={note}
+                      onChange={e => setNote(e.target.value)}
+                      placeholder="e.g. less sugar, extra hot, no onions..."
+                      rows={2}
+                      className="w-full rounded-xl px-3 py-2 text-sm resize-none outline-none"
+                      style={{ background: BROWN.bg, border: `1px solid ${BROWN.border}`, color: BROWN.beige }}
+                    />
+                  </div>
+
+                  {/* Total */}
+                  <div className="flex items-center justify-between py-3 mb-4 border-t border-b" style={{ borderColor: BROWN.border }}>
+                    <span className="font-semibold" style={{ color: BROWN.text }}>Total</span>
+                    <div className="inline-block">
+                      <span className="text-2xl font-black" style={{ color: BROWN.beige }}>₹{totalPrice}</span>
+                      <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
+                    </div>
+                  </div>
+
+                  {/* Table warning */}
+                  {!isValidTable && (
+                    <p className="text-xs text-center mb-3 text-red-400">Please scan your table's QR code to place an order.</p>
+                  )}
+
+                  {/* Place order button */}
+                  <button
+                    onClick={placeOrder}
+                    disabled={placing || !isValidTable || items.length === 0}
+                    className="w-full py-4 rounded-2xl font-black text-base tracking-wide transition-all active:scale-95 disabled:opacity-50"
+                    style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}
+                  >
+                    {placing ? "Placing Order..." : `Place Order · ₹${totalPrice}`}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
