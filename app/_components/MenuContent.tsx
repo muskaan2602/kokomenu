@@ -219,7 +219,6 @@ export default function MenuContent() {
 
 // ── CATEGORY SECTION — renders only the selected category ──
 function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<string, string>; addItem: (item: { name: string; price: number | null; category: string }) => void }) {
-  const { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burgers, salads, sandwiches, pastas, sides, desserts, chais } = require("@/app/_lib/menuData");
 
   // ── HOT COFFEE / CAFE FRAPPE / MATCHA / ICE TEA ──
   const drinkCat = menuCategories.find((c: import("@/app/_lib/menuData").MenuCategory) => c.id === id);
@@ -286,7 +285,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   // ── MOCKTAILS ──
   if (id === "mocktails") return (
     <div className="space-y-4">
-      {[...mocktails].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((item: import("@/app/_lib/menuData").MocktailItem) => (
+      {[...mocktails].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((item: import("@/app/_lib/menuData").MocktailItem) => (
         <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
       ))}
     </div>
@@ -295,7 +294,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   // ── SHAKES ──
   if (id === "shakes") return (
     <div className="space-y-4">
-      {[...shakes].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((item: import("@/app/_lib/menuData").ShakeItem) => (
+      {[...shakes].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((item: import("@/app/_lib/menuData").ShakeItem) => (
         <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
       ))}
     </div>
@@ -312,11 +311,11 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}>
         <span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg
       </p>
-      <div className="space-y-4 mb-6">{[...wraps].filter((w: {isVeg:boolean}) => w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...wraps].filter((w: {isVeg:boolean}) => w.isVeg).sort((a, b) => (a.regular ?? 0) - (b.regular ?? 0)).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}>
         <span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg
       </p>
-      <div className="space-y-4">{[...wraps].filter((w: {isVeg:boolean}) => !w.isVeg).sort((a: {regular:number}, b: {regular:number}) => a.regular - b.regular).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
+      <div className="space-y-4">{[...wraps].filter((w: {isVeg:boolean}) => !w.isVeg).sort((a, b) => (a.regular ?? 0) - (b.regular ?? 0)).map((wrap: import("@/app/_lib/menuData").WrapItem) => <WrapCard key={wrap.name} wrap={wrap} BROWN={BROWN} onAdd={(name, price) => addItem({ name, price, category: id })} />)}</div>
     </div>
   );
 
@@ -324,9 +323,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "subs") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...subs].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...subs].filter((s: {isVeg:boolean}) => s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...subs].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...subs].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((sub: import("@/app/_lib/menuData").SubItem) => <SubCard key={sub.name} sub={sub} BROWN={BROWN} onAdd={() => addItem({ name: sub.name, price: sub.price, category: id })} />)}</div>
     </div>
   );
 
@@ -334,9 +333,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "pizzas") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
     </div>
   );
 
@@ -344,9 +343,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "burgers") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...burgers].filter((b: {isVeg:boolean}) => b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...burgers].filter((b: {isVeg:boolean}) => b.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...burgers].filter((b: {isVeg:boolean}) => !b.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...burgers].filter((b: {isVeg:boolean}) => !b.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((b: import("@/app/_lib/menuData").BurgerItem) => <VegNonVegCard key={b.name} name={b.name} description={b.description} price={b.price} image={b.image} isVeg={b.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: b.name, price: b.price, category: id })} />)}</div>
     </div>
   );
 
@@ -354,9 +353,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "salads") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...salads].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...salads].filter((s: {isVeg:boolean}) => s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...salads].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...salads].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SaladItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
@@ -364,9 +363,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "sandwiches") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...sandwiches].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...sandwiches].filter((s: {isVeg:boolean}) => s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...sandwiches].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...sandwiches].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SandwichItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
@@ -374,7 +373,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "pasta") return (
     <div>
       <div className="space-y-4">
-        {[...pastas].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((p: import("@/app/_lib/menuData").PastaItem) => (
+        {[...pastas].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PastaItem) => (
           <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />
         ))}
       </div>
@@ -393,16 +392,16 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "sides") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...sides].filter((s: {isVeg:boolean}) => s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...sides].filter((s: {isVeg:boolean}) => s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...sides].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...sides].filter((s: {isVeg:boolean}) => !s.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((s: import("@/app/_lib/menuData").SideItem) => <VegNonVegCard key={s.name} name={s.name} description={s.description} price={s.price} image={s.image} isVeg={s.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: s.name, price: s.price, category: id })} />)}</div>
     </div>
   );
 
   // ── DESSERTS ──
   if (id === "desserts") return (
     <div className="space-y-4">
-      {[...desserts].sort((a: {price:number}, b: {price:number}) => a.price - b.price).map((d: import("@/app/_lib/menuData").DessertItem) => (
+      {[...desserts].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((d: import("@/app/_lib/menuData").DessertItem) => (
         <DrinkSimpleCard key={d.name} name={d.name} description={d.description} price={d.price} image={d.image} BROWN={BROWN} onAdd={() => addItem({ name: d.name, price: d.price, category: id })} />
       ))}
     </div>
