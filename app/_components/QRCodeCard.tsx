@@ -32,7 +32,7 @@ export default function QRCodeCard({ tableNumber, baseUrl }: QRCodeCardProps) {
               font-family: Arial, sans-serif;
               background: #fff;
             }
-            h1 { font-size: 28px; margin-bottom: 8px; color: #2C1A0E; }
+            h1 { font-size: 28px; margin-bottom: 8px; color: #2D1A0A; }
             p { font-size: 14px; color: #666; margin-bottom: 20px; }
             svg { width: 200px; height: 200px; }
           </style>
@@ -61,7 +61,7 @@ export default function QRCodeCard({ tableNumber, baseUrl }: QRCodeCardProps) {
           value={menuUrl}
           size={160}
           bgColor="#ffffff"
-          fgColor="#2C1A0E"
+          fgColor="#2D1A0A"
           level="M"
         />
       </div>
@@ -72,7 +72,7 @@ export default function QRCodeCard({ tableNumber, baseUrl }: QRCodeCardProps) {
 
       <button
         onClick={handlePrint}
-        className="w-full bg-[#D4A96A] text-[#2C1A0E] font-semibold py-2 rounded-lg text-sm hover:bg-[#C8955A] transition-colors"
+        className="w-full bg-[#D4A96A] text-[#2D1A0A] font-semibold py-2 rounded-lg text-sm hover:bg-[#C8955A] transition-colors"
       >
         Print
       </button>

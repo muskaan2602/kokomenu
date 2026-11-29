@@ -7,17 +7,17 @@ import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burge
 import { useCart } from "@/app/_lib/CartContext";
 import CartDrawer from "@/app/_components/CartDrawer";
 
-// Brown from the actual menu images: #7B4A2D warm medium chocolate
+// Brown from the actual menu images: #B53A00 warm medium chocolate
 const BROWN = {
-  bg:       "#5C3317",
-  bgDeep:   "#3E2008",
-  bgMid:    "#6B3D1E",
-  border:   "#8B5A2B",
-  accent:   "#A0693A",
-  beige:    "#F0DDB8",
-  beigeAlt: "#E8CFA0",
-  text:     "#C8A87A",
-  muted:    "#8B6344",
+  bg:       "#8B2500",   // rust orange dark
+  bgDeep:   "#2D1A0A",   // very dark base
+  bgMid:    "#A63200",   // rust orange mid
+  border:   "#C4511A",   // burnt orange border
+  accent:   "#D4601A",   // bright rust accent
+  beige:    "#F5E6CC",   // warm beige
+  beigeAlt: "#EDD5A8",   // slightly darker beige
+  text:     "#E8C4A0",   // light beige text
+  muted:    "#B87040",   // warm tan muted
 };
 
 const TAG_COLORS: Record<string, { bg: string; text: string }> = {
@@ -55,7 +55,7 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
   onSelect: (id: string) => void;
 }) {
   return (
-    <main className="min-h-screen" style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep} 0%, ${BROWN.bg} 40%, #7B4A2D 70%, ${BROWN.bgDeep} 100%)` }}>
+    <main className="min-h-screen" style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep} 0%, ${BROWN.bg} 40%, #B53A00 70%, ${BROWN.bgDeep} 100%)` }}>
       {/* Ambient orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[250px] rounded-full opacity-25"
@@ -154,7 +154,7 @@ export default function MenuContent() {
   return (
     <main
       className="min-h-screen"
-      style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep} 0%, ${BROWN.bg} 40%, #7B4A2D 70%, ${BROWN.bgDeep} 100%)` }}
+      style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep} 0%, ${BROWN.bg} 40%, #B53A00 70%, ${BROWN.bgDeep} 100%)` }}
     >
       {/* Ambient orb */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -260,7 +260,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
           <div className="flex">
             <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
               <Image src={c.image} alt={c.name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
             </div>
             <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
               <div>
@@ -433,7 +433,7 @@ function WrapCard({ wrap, BROWN, onAdd }: { wrap: import("@/app/_lib/menuData").
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }}
+            style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -531,7 +531,7 @@ function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").Sub
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }}
+            style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -616,7 +616,7 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
             sizes="144px"
           />
           <div className="absolute inset-0"
-               style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+               style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
         </div>
         <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
           <div>
@@ -664,7 +664,7 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }:
       <div className="flex">
         <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
           <Image src={image} alt={name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(123,74,45,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
           <div className="absolute top-2 left-2 w-5 h-5 rounded-sm flex items-center justify-center"
                style={{ background: BROWN.bgDeep, border: `2px solid ${isVeg ? "#22c55e" : "#ef4444"}` }}>
             <div className={`w-2.5 h-2.5 rounded-full ${isVeg ? "bg-green-500" : "bg-red-500"}`} />

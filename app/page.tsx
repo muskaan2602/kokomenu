@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-[#2C1A0E]">
+    <main className="min-h-screen flex flex-col items-center justify-center bg-[#2D1A0A]">
       <div className="text-center px-6">
         <h1 className="text-5xl font-bold text-[#D4A96A] mb-3 tracking-wide">
           KokoMenu
@@ -12,7 +12,7 @@ export default function Home() {
         </p>
         <Link
           href="/qr-codes"
-          className="inline-block bg-[#D4A96A] text-[#2C1A0E] font-semibold px-8 py-3 rounded-full text-base hover:bg-[#C8955A] transition-colors"
+          className="inline-block bg-[#D4A96A] text-[#2D1A0A] font-semibold px-8 py-3 rounded-full text-base hover:bg-[#C8955A] transition-colors"
         >
           View Table QR Codes
         </Link>

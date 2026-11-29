@@ -15,7 +15,7 @@ export default function QRCodesContent() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#2C1A0E] px-4 py-10">
+    <main className="min-h-screen bg-[#2D1A0A] px-4 py-10">
       {/* Header */}
       <div className="max-w-5xl mx-auto mb-10 flex items-center justify-between">
         <div>

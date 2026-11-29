@@ -5,9 +5,15 @@ import { useCart } from "@/app/_lib/CartContext";
 import { supabase } from "@/app/_lib/supabase";
 
 const BROWN = {
-  bg: "#5C3317", bgDeep: "#3E2008", bgMid: "#6B3D1E",
-  border: "#8B5A2B", beige: "#F0DDB8", beigeAlt: "#E8CFA0",
-  text: "#C8A87A", muted: "#8B6344",
+  bg:       "#8B2500",   // rust orange dark
+  bgDeep:   "#2D1A0A",   // very dark base
+  bgMid:    "#A63200",   // rust orange mid
+  border:   "#C4511A",   // burnt orange border
+  accent:   "#D4601A",   // bright rust accent
+  beige:    "#F5E6CC",   // warm beige
+  beigeAlt: "#EDD5A8",   // slightly darker beige
+  text:     "#E8C4A0",   // light beige text
+  muted:    "#B87040",   // warm tan muted
 };
 
 interface CartDrawerProps {
