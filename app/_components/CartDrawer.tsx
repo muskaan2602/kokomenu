@@ -5,15 +5,15 @@ import { useCart } from "@/app/_lib/CartContext";
 import { supabase } from "@/app/_lib/supabase";
 
 const BROWN = {
-  bg:       "#8B2500",   // rust orange dark
-  bgDeep:   "#2D1A0A",   // very dark base
-  bgMid:    "#A63200",   // rust orange mid
-  border:   "#C4511A",   // burnt orange border
-  accent:   "#D4601A",   // bright rust accent
-  beige:    "#F5E6CC",   // warm beige
-  beigeAlt: "#EDD5A8",   // slightly darker beige
-  text:     "#E8C4A0",   // light beige text
-  muted:    "#B87040",   // warm tan muted
+  bg:       '#F5E6CC',   // main beige background
+  bgDeep:   '#EDD5A8',   // slightly deeper beige
+  bgMid:    '#F0DDB8',   // mid beige
+  border:   '#C4511A',   // rust orange border
+  accent:   '#B84000',   // deep rust accent
+  beige:    '#8B2500',   // main text — dark rust
+  beigeAlt: '#A63200',   // slightly lighter rust
+  text:     '#5C1A00',   // body text — dark brown-rust
+  muted:    '#C4511A',   // muted text — burnt orange
 };
 
 interface CartDrawerProps {
@@ -76,7 +76,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
 
           {/* Sheet */}
           <div className="relative z-10 max-w-xl w-full mx-auto rounded-t-3xl overflow-hidden"
-               style={{ background: `linear-gradient(170deg, ${BROWN.bgMid}, ${BROWN.bgDeep})`, border: `1px solid ${BROWN.border}`, maxHeight: "85vh" }}>
+               style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}`, maxHeight: "85vh" }}>
 
             {/* Handle bar */}
             <div className="flex justify-center pt-3 pb-1">
@@ -116,7 +116,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                   <div className="space-y-3 mb-4">
                     {items.map(item => (
                       <div key={item.name} className="flex items-center gap-3 p-3 rounded-xl"
-                           style={{ background: BROWN.bg, border: `1px solid ${BROWN.border}50` }}>
+                           style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}50` }}>
                         <div className="flex-1 min-w-0">
                           <p className="font-bold text-sm truncate" style={{ color: BROWN.beige }}>{item.name}</p>
                           <p className="text-xs" style={{ color: BROWN.muted }}>
@@ -127,11 +127,11 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                         <div className="flex items-center gap-2">
                           <button onClick={() => updateQty(item.name, item.quantity - 1)}
                             className="w-7 h-7 rounded-full flex items-center justify-center font-black text-sm"
-                            style={{ background: BROWN.bgMid, color: BROWN.beige }}>−</button>
+                            style={{ background: `#EDD5A8`, color: BROWN.beige }}>−</button>
                           <span className="font-black text-sm w-5 text-center" style={{ color: BROWN.beige }}>{item.quantity}</span>
                           <button onClick={() => updateQty(item.name, item.quantity + 1)}
                             className="w-7 h-7 rounded-full flex items-center justify-center font-black text-sm"
-                            style={{ background: BROWN.bgMid, color: BROWN.beige }}>+</button>
+                            style={{ background: `#EDD5A8`, color: BROWN.beige }}>+</button>
                         </div>
                         {/* Line price */}
                         <div className="text-right w-14 shrink-0">
@@ -156,7 +156,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                       placeholder="e.g. less sugar, extra hot, no onions..."
                       rows={2}
                       className="w-full rounded-xl px-3 py-2 text-sm resize-none outline-none"
-                      style={{ background: BROWN.bg, border: `1px solid ${BROWN.border}`, color: BROWN.beige }}
+                      style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}`, color: BROWN.beige }}
                     />
                   </div>
 

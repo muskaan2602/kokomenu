@@ -4,15 +4,15 @@ import { useState, useEffect, useCallback } from "react";
 import { supabase, Order } from "@/app/_lib/supabase";
 
 const BROWN = {
-  bg:       "#8B2500",   // rust orange dark
-  bgDeep:   "#2D1A0A",   // very dark base
-  bgMid:    "#A63200",   // rust orange mid
-  border:   "#C4511A",   // burnt orange border
-  accent:   "#D4601A",   // bright rust accent
-  beige:    "#F5E6CC",   // warm beige
-  beigeAlt: "#EDD5A8",   // slightly darker beige
-  text:     "#E8C4A0",   // light beige text
-  muted:    "#B87040",   // warm tan muted
+  bg:       '#F5E6CC',   // main beige background
+  bgDeep:   '#EDD5A8',   // slightly deeper beige
+  bgMid:    '#F0DDB8',   // mid beige
+  border:   '#C4511A',   // rust orange border
+  accent:   '#B84000',   // deep rust accent
+  beige:    '#8B2500',   // main text — dark rust
+  beigeAlt: '#A63200',   // slightly lighter rust
+  text:     '#5C1A00',   // body text — dark brown-rust
+  muted:    '#C4511A',   // muted text — burnt orange
 };
 
 const MANAGER_PASSWORD = "KOKOCAFE1202";
@@ -72,14 +72,14 @@ export default function ManagerContent() {
   if (!authed) {
     return (
       <main className="min-h-screen flex items-center justify-center px-4"
-            style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep}, ${BROWN.bg}, ${BROWN.bgDeep})` }}>
+            style={{ background: `linear-gradient(160deg, #F5E6CC, #EDD5A8)` }}>
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
             <div className="text-5xl mb-3">☕</div>
             <h1 className="text-3xl font-black" style={{ color: BROWN.beige }}>Koko Manager</h1>
             <p className="text-sm mt-1" style={{ color: BROWN.muted }}>Enter your password to continue</p>
           </div>
-          <div className="rounded-2xl p-6" style={{ background: BROWN.bgMid, border: `1px solid ${BROWN.border}` }}>
+          <div className="rounded-2xl p-6" style={{ background: `#EDD5A8`, border: `1px solid ${BROWN.border}` }}>
             <input
               type="password"
               value={pw}
@@ -87,7 +87,7 @@ export default function ManagerContent() {
               onKeyDown={e => e.key === "Enter" && login()}
               placeholder="Manager password"
               className="w-full px-4 py-3 rounded-xl text-sm outline-none mb-3"
-              style={{ background: BROWN.bgDeep, border: `1px solid ${pwError ? "#ef4444" : BROWN.border}`, color: BROWN.beige }}
+              style={{ background: `#EDD5A8`, border: `1px solid ${pwError ? "#ef4444" : BROWN.border}`, color: BROWN.beige }}
             />
             {pwError && <p className="text-red-400 text-xs mb-3">Incorrect password</p>}
             <button onClick={login}
@@ -103,10 +103,10 @@ export default function ManagerContent() {
 
   // ── DASHBOARD ──
   return (
-    <main className="min-h-screen" style={{ background: `linear-gradient(170deg, ${BROWN.bgDeep}, ${BROWN.bg}, ${BROWN.bgDeep})` }}>
+    <main className="min-h-screen" style={{ background: `linear-gradient(160deg, #F5E6CC, #EDD5A8)` }}>
       {/* Header */}
       <header className="sticky top-0 z-20 px-4 py-4"
-              style={{ background: `${BROWN.bgDeep}F5`, backdropFilter: "blur(20px)", borderBottom: `1px solid ${BROWN.border}` }}>
+              style={{ background: `#F5E6CCF5`, backdropFilter: "blur(20px)", borderBottom: `1px solid ${BROWN.border}` }}>
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <div>
             <h1 className="text-xl font-black" style={{ color: BROWN.beige }}>☕ Koko Manager</h1>
@@ -117,12 +117,12 @@ export default function ManagerContent() {
           <div className="flex gap-2">
             <button onClick={fetchOrders}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold"
-              style={{ background: BROWN.bgMid, color: BROWN.beige, border: `1px solid ${BROWN.border}` }}>
+              style={{ background: `#EDD5A8`, color: BROWN.beige, border: `1px solid ${BROWN.border}` }}>
               🔄 Refresh
             </button>
             <button onClick={() => setAuthed(false)}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold"
-              style={{ background: BROWN.bgMid, color: BROWN.muted, border: `1px solid ${BROWN.border}` }}>
+              style={{ background: `#EDD5A8`, color: BROWN.muted, border: `1px solid ${BROWN.border}` }}>
               Logout
             </button>
           </div>
@@ -137,7 +137,7 @@ export default function ManagerContent() {
               className="px-4 py-2 rounded-full text-xs font-bold capitalize transition-all"
               style={filter === f
                 ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }
-                : { background: BROWN.bgMid, color: BROWN.muted, border: `1px solid ${BROWN.border}` }}>
+                : { background: `#EDD5A8`, color: BROWN.muted, border: `1px solid ${BROWN.border}` }}>
               {f === "pending" ? `🟡 Pending${pendingCount > 0 ? ` (${pendingCount})` : ""}` : f === "done" ? "✅ Done" : "📋 All"}
             </button>
           ))}
@@ -158,7 +158,7 @@ export default function ManagerContent() {
         <div className="space-y-4">
           {filtered.map(order => (
             <div key={order.id} className="rounded-2xl overflow-hidden"
-                 style={{ background: BROWN.bgMid, border: `1px solid ${order.status === "pending" ? "#D4A96A" : BROWN.border}`, boxShadow: order.status === "pending" ? "0 0 16px rgba(212,169,106,0.2)" : "none" }}>
+                 style={{ background: `#EDD5A8`, border: `1px solid ${order.status === "pending" ? "#D4A96A" : BROWN.border}`, boxShadow: order.status === "pending" ? "0 0 16px rgba(212,169,106,0.2)" : "none" }}>
               {/* Order header */}
               <div className="flex items-center justify-between px-4 py-3"
                    style={{ background: order.status === "pending" ? `${BROWN.bgDeep}` : BROWN.bg, borderBottom: `1px solid ${BROWN.border}50` }}>
@@ -187,7 +187,7 @@ export default function ManagerContent() {
                   <div key={i} className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0"
-                            style={{ background: BROWN.bgDeep, color: BROWN.beige }}>{item.quantity}×</span>
+                            style={{ background: '#EDD5A8', color: BROWN.beige }}>{item.quantity}×</span>
                       <span className="text-sm font-medium" style={{ color: BROWN.text }}>{item.name}</span>
                     </div>
                     <span className="text-sm font-bold" style={{ color: BROWN.beige }}>
@@ -199,7 +199,7 @@ export default function ManagerContent() {
 
               {/* Note */}
               {order.note && (
-                <div className="mx-4 mb-3 px-3 py-2 rounded-lg text-xs" style={{ background: BROWN.bgDeep, color: BROWN.text, border: `1px solid ${BROWN.border}50` }}>
+                <div className="mx-4 mb-3 px-3 py-2 rounded-lg text-xs" style={{ background: '#EDD5A8', color: BROWN.text, border: `1px solid ${BROWN.border}50` }}>
                   📝 {order.note}
                 </div>
               )}
