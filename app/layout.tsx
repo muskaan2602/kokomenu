@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description: "Cafe menu ordering system",
 };
 
+// v2 - beige rust theme
 export default function RootLayout({
   children,
 }: {
