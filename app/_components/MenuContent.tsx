@@ -144,8 +144,8 @@ export default function MenuContent() {
   const [flavourItem, setFlavourItem] = useState<{ name: string; price: number | null; category: string } | null>(null);
 
   const handleAddItem = (item: { name: string; price: number | null; category: string }) => {
-    if (item.category === "hot-coffee") {
-      setFlavourItem(item); // Show flavour picker
+    if (item.category === "hot-coffee" || item.category === "cafe-frappe") {
+      setFlavourItem(item); // Show customisation picker
     } else {
       addItem(item);
     }
@@ -232,7 +232,7 @@ export default function MenuContent() {
           itemName={flavourItem.name}
           itemPrice={flavourItem.price}
           category={flavourItem.category}
-          onConfirm={(name, price) => addItem({ name, price, category: flavourItem.category })}
+          onConfirm={(name, price, _addons) => addItem({ name, price, category: flavourItem.category })}
           onClose={() => setFlavourItem(null)}
         />
       )}
