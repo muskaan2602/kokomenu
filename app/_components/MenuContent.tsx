@@ -37,7 +37,7 @@ const ALL_CATEGORIES = [
   { id: "ice-tea",      label: "Ice Tea",      icon: "🍋", image: "/drinks/peach_iced_tea.jpg"      },
   { id: "chai",         label: "Chai",         icon: "🍵", image: "/chai/masala_chai.jpg"           },
   { id: "mocktails",    label: "Mocktails",    icon: "🍹", image: "/mockatails/blueberry.jpg"       },
-  { id: "shakes",       label: "Shakes",       icon: "🥤", image: "/shakes/oreo_shake.jpg"          },
+  { id: "shakes",       label: "Shakes",       icon: "🥤", image: "/shakes/oreo_shake_new.jpg"      },
   { id: "wraps",        label: "Wraps",        icon: "🌯", image: "/wraps/paneer_tikka.jpg"         },
   { id: "subs",         label: "Subs",         icon: "🥖", image: "/subs/pesto_sub_new.jpg"         },
   { id: "pizzas",       label: "Pizzas",       icon: "🍕", image: "/pizzas/margherita_pizza.jpg"    },
