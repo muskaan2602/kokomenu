@@ -76,7 +76,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
 
           {/* Sheet */}
           <div className="relative z-10 max-w-xl w-full mx-auto rounded-t-3xl overflow-hidden"
-               style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}`, maxHeight: "85vh" }}>
+               style={{ background: '#F5E6CC', border: `1px solid ${BROWN.border}`, maxHeight: "85vh" }}>
 
             {/* Handle bar */}
             <div className="flex justify-center pt-3 pb-1">
@@ -116,7 +116,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                   <div className="space-y-3 mb-4">
                     {items.map(item => (
                       <div key={item.name} className="flex items-center gap-3 p-3 rounded-xl"
-                           style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}50` }}>
+                           style={{ background: '#F5E6CC', border: `1px solid ${BROWN.border}50` }}>
                         <div className="flex-1 min-w-0">
                           <p className="font-bold text-sm truncate" style={{ color: BROWN.beige }}>{item.name}</p>
                           <p className="text-xs" style={{ color: BROWN.muted }}>
@@ -156,7 +156,7 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                       placeholder="e.g. less sugar, extra hot, no onions..."
                       rows={2}
                       className="w-full rounded-xl px-3 py-2 text-sm resize-none outline-none"
-                      style={{ background: `#F5E6CC`, border: `1px solid ${BROWN.border}`, color: BROWN.beige }}
+                      style={{ background: '#F5E6CC', border: `1px solid ${BROWN.border}`, color: BROWN.beige }}
                     />
                   </div>
 

@@ -59,7 +59,7 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
       {/* Ambient orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[250px] rounded-full opacity-25"
-             style={{ background: `radial-gradient(ellipse, #C4511A40 0%, transparent 65%)`, filter: "blur(60px)" }} />
+             style={{ background: `radial-gradient(ellipse, #C4511A20 0%, transparent 65%)`, filter: "blur(60px)" }} />
       </div>
 
       <div className="relative z-10 max-w-xl mx-auto px-4 pt-10 pb-16"
@@ -101,16 +101,16 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
               onClick={() => onSelect(cat.id)}
               className="relative overflow-hidden rounded-2xl text-left transition-transform active:scale-95"
               style={{
-                background: `#FFFAF3`,
+                background: '#FFF8F0',
                 border: `1px solid ${BROWN.border}80`,
-                boxShadow: `0 4px 20px rgba(0,0,0,0.4)`,
+                boxShadow: `0 2px 12px rgba(196,81,26,0.2)`,
                 height: "130px",
               }}
             >
               {/* Background image */}
               <div className="absolute inset-0">
                 <Image src={cat.image} alt={cat.label} fill className="object-cover opacity-70" sizes="200px" />
-                <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${BROWN.bgDeep} 0%, rgba(62,32,8,0.3) 50%, transparent 100%)` }} />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${BROWN.bgDeep} 0%, rgba(237,213,168,0.5) 50%, transparent 100%)` }} />
               </div>
 
               {/* Content */}
@@ -159,7 +159,7 @@ export default function MenuContent() {
       {/* Ambient orb */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[250px] rounded-full opacity-25"
-             style={{ background: `radial-gradient(ellipse, #C4511A40 0%, transparent 65%)`, filter: "blur(60px)" }} />
+             style={{ background: `radial-gradient(ellipse, #C4511A20 0%, transparent 65%)`, filter: "blur(60px)" }} />
       </div>
 
       {/* ── STICKY HEADER ── */}
@@ -229,7 +229,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
           <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
         ))}
         {drinkCat.flavourNote && (
-          <div className="mt-4 rounded-xl p-4" style={{ background: `#FFFAF3`, border: `1px solid ${BROWN.border}50` }}>
+          <div className="mt-4 rounded-xl p-4" style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}50` }}>
             <div className="flex items-center gap-3 mb-3">
               <span style={{ color: BROWN.beige }}>✦</span>
               <p className="text-[10px] font-black tracking-[0.3em] uppercase" style={{ color: BROWN.beige }}>Flavour Shots</p>
@@ -256,16 +256,16 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
     <div className="space-y-4">
       {chais.map((c: import("@/app/_lib/menuData").ChaiItem) => (
         <div key={c.name} className="relative overflow-hidden rounded-2xl"
-             style={{ background: `#FFFAF3`, border: `1px solid ${BROWN.border}80`, boxShadow: `0 8px 28px rgba(0,0,0,0.45)` }}>
+             style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}80`, boxShadow: `0 2px 12px rgba(196,81,26,0.15)` }}>
           <div className="flex">
             <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
               <Image src={c.image} alt={c.name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
             </div>
             <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
               <div>
                 <div className="inline-block px-3 py-1.5 rounded-lg mb-2"
-                     style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.25)" }}>
+                     style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.2)" }}>
                   <h3 className="font-black text-sm leading-none tracking-wide" style={{ color: BROWN.bgDeep }}>{c.name}</h3>
                 </div>
                 <p className="text-xs leading-relaxed mt-1" style={{ color: BROWN.text }}>{c.description}</p>
@@ -377,7 +377,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
           <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />
         ))}
       </div>
-      <div className="mt-4 rounded-xl p-4 flex items-center gap-3" style={{ background: `#FFFAF3`, border: `1px solid ${BROWN.border}50` }}>
+      <div className="mt-4 rounded-xl p-4 flex items-center gap-3" style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}50` }}>
         <span className="text-lg">🧀</span>
         <div className="inline-block">
           <span className="text-sm font-semibold" style={{ color: BROWN.text }}>Cheese Add-On </span>
@@ -416,9 +416,9 @@ function WrapCard({ wrap, BROWN, onAdd }: { wrap: import("@/app/_lib/menuData").
     <div
       className="relative overflow-hidden rounded-2xl"
       style={{
-        background: `#FFFAF3`,
+        background: '#FFF8F0',
         border: `1px solid ${BROWN.border}80`,
-        boxShadow: `0 8px 28px rgba(0,0,0,0.45), inset 0 1px 0 ${BROWN.beige}10`,
+        boxShadow: `0 2px 12px rgba(196,81,26,0.15), 0 1px 4px rgba(139,37,0,0.1)`,
       }}
     >
       <div className="flex">
@@ -433,7 +433,7 @@ function WrapCard({ wrap, BROWN, onAdd }: { wrap: import("@/app/_lib/menuData").
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }}
+            style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -514,9 +514,9 @@ function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").Sub
     <div
       className="relative overflow-hidden rounded-2xl"
       style={{
-        background: `#FFFAF3`,
+        background: '#FFF8F0',
         border: `1px solid ${BROWN.border}80`,
-        boxShadow: `0 8px 28px rgba(0,0,0,0.45), inset 0 1px 0 ${BROWN.beige}10`,
+        boxShadow: `0 2px 12px rgba(196,81,26,0.15), 0 1px 4px rgba(139,37,0,0.1)`,
       }}
     >
       <div className="flex">
@@ -531,7 +531,7 @@ function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").Sub
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }}
+            style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -601,9 +601,9 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
     <div
       className="relative overflow-hidden rounded-2xl"
       style={{
-        background: `#FFFAF3`,
+        background: '#FFF8F0',
         border: `1px solid ${BROWN.border}80`,
-        boxShadow: `0 8px 28px rgba(0,0,0,0.45), inset 0 1px 0 ${BROWN.beige}10`,
+        boxShadow: `0 2px 12px rgba(196,81,26,0.15), 0 1px 4px rgba(139,37,0,0.1)`,
       }}
     >
       <div className="flex">
@@ -616,12 +616,12 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
             sizes="144px"
           />
           <div className="absolute inset-0"
-               style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+               style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
         </div>
         <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
           <div>
             <div className="inline-block px-3 py-1.5 rounded-lg mb-2"
-                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.25)" }}>
+                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.2)" }}>
               <h3 className="font-black text-sm leading-none tracking-wide" style={{ color: BROWN.bgDeep }}>{name}</h3>
             </div>
             <p className="text-xs leading-relaxed line-clamp-2 mt-1" style={{ color: BROWN.text }}>{description}</p>
@@ -660,11 +660,11 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }:
 }) {
   return (
     <div className="relative overflow-hidden rounded-2xl"
-         style={{ background: `#FFFAF3`, border: `1px solid ${BROWN.border}80`, boxShadow: `0 8px 28px rgba(0,0,0,0.45), inset 0 1px 0 ${BROWN.beige}10` }}>
+         style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}80`, boxShadow: `0 2px 12px rgba(196,81,26,0.15), 0 1px 4px rgba(139,37,0,0.1)` }}>
       <div className="flex">
         <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
           <Image src={image} alt={name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(180,60,0,0.1) 0%, ${BROWN.bg}CC 100%)` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
           <div className="absolute top-2 left-2 w-5 h-5 rounded-sm flex items-center justify-center"
                style={{ background: '#EDD5A8', border: `2px solid ${isVeg ? "#22c55e" : "#ef4444"}` }}>
             <div className={`w-2.5 h-2.5 rounded-full ${isVeg ? "bg-green-500" : "bg-red-500"}`} />
@@ -673,7 +673,7 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }:
         <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
           <div>
             <div className="inline-block px-3 py-1.5 rounded-lg mb-2"
-                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.25)" }}>
+                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, boxShadow: "0 2px 8px rgba(139,37,0,0.2)" }}>
               <h3 className="font-black text-sm leading-none tracking-wide" style={{ color: BROWN.bgDeep }}>{name}</h3>
             </div>
             <p className="text-xs leading-relaxed line-clamp-2 mt-1" style={{ color: BROWN.text }}>{description}</p>
