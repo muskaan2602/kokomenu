@@ -11,6 +11,7 @@ const BROWN = {
 const FLAVOURS = [
   "Hazelnut", "Caramel", "Irish", "Vanilla",
   "Tiramisu", "Roasted Hazelnut", "Rose", "Cheese Cake",
+  "Pistachio", "Popcorn",
 ];
 
 const MILK_OPTIONS = [
@@ -27,28 +28,29 @@ interface FlavourPickerProps {
 }
 
 export default function FlavourPicker({ itemName, itemPrice, category, onConfirm, onClose }: FlavourPickerProps) {
-  const [flavour, setFlavour] = useState<string | null>(null);
-  const [milk, setMilk] = useState<string>("Normal Milk");
+  const [selectedFlavours, setSelectedFlavours] = useState<string[]>([]);
+  const [milk, setMilk] = useState("Normal Milk");
   const [extraShot, setExtraShot] = useState(false);
 
-  const isColdCoffee = category === "cafe-frappe";
+  const toggleFlavour = (f: string) => {
+    setSelectedFlavours(prev => {
+      if (prev.includes(f)) return prev.filter(x => x !== f);
+      if (prev.length >= 2) return prev; // max 2
+      return [...prev, f];
+    });
+  };
 
-  // Calculate total extra cost
-  const milkExtra = milk === "Oat Milk" ? 50 : 0;
-  const shotExtra = extraShot ? 50 : 0;
-  const flavourExtra = flavour ? 20 : 0;
-  const totalExtra = milkExtra + shotExtra + flavourExtra;
-  const finalPrice = itemPrice !== null ? itemPrice + totalExtra : null;
+  const milkExtra   = milk === "Oat Milk" ? 50 : 0;
+  const shotExtra   = extraShot ? 50 : 0;
+  const flavourExtra = selectedFlavours.length * 20;
+  const totalExtra  = milkExtra + shotExtra + flavourExtra;
+  const finalPrice  = itemPrice !== null ? itemPrice + totalExtra : null;
 
-  // Build addons label
-  const addons: string[] = [];
-  if (flavour) addons.push(flavour);
+  const addons: string[] = [...selectedFlavours];
   if (milk !== "Normal Milk") addons.push(milk);
   if (extraShot) addons.push("Extra Shot");
 
-  const finalName = addons.length > 0
-    ? `${itemName} (${addons.join(", ")})`
-    : itemName;
+  const finalName = addons.length > 0 ? `${itemName} (${addons.join(", ")})` : itemName;
 
   const handleAdd = () => {
     onConfirm(finalName, finalPrice, addons);
@@ -57,15 +59,12 @@ export default function FlavourPicker({ itemName, itemPrice, category, onConfirm
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center">
-      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
 
-      {/* Sheet */}
       <div className="relative z-10 max-w-xl w-full mx-auto rounded-t-3xl overflow-y-auto"
            style={{ background: BROWN.bg, border: `1px solid ${BROWN.border}50`, maxHeight: "85vh" }}>
 
-        {/* Handle */}
-        <div className="flex justify-center pt-3 pb-1 sticky top-0" style={{ background: BROWN.bg }}>
+        <div className="flex justify-center pt-3 pb-1 sticky top-0 z-10" style={{ background: BROWN.bg }}>
           <div className="w-10 h-1 rounded-full" style={{ background: BROWN.border }} />
         </div>
 
@@ -79,72 +78,72 @@ export default function FlavourPicker({ itemName, itemPrice, category, onConfirm
             <button onClick={onClose} className="text-2xl mt-1" style={{ color: BROWN.muted }}>✕</button>
           </div>
 
-          {/* ── FLAVOUR SECTION ── */}
+          {/* ── FLAVOUR SHOTS ── */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
               <p className="text-xs font-black tracking-widest uppercase" style={{ color: BROWN.beige }}>
                 ✦ Flavour Shot
               </p>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full"
-                    style={{ background: BROWN.bgDeep, color: BROWN.muted }}>+₹20</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full"
+                      style={{ background: BROWN.bgDeep, color: BROWN.muted }}>+₹20 each</span>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full"
+                      style={{ background: selectedFlavours.length > 0 ? BROWN.beige : BROWN.bgDeep, color: selectedFlavours.length > 0 ? "#F5E6CC" : BROWN.muted }}>
+                  {selectedFlavours.length}/2
+                </span>
+              </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button onClick={() => setFlavour(null)}
-                className="px-3 py-1.5 rounded-full text-xs font-bold transition-all"
-                style={!flavour
-                  ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC" }
-                  : { background: BROWN.bgDeep, color: BROWN.text, border: `1px solid ${BROWN.border}50` }}>
-                None
-              </button>
-              {FLAVOURS.map(f => (
-                <button key={f} onClick={() => setFlavour(f)}
-                  className="px-3 py-1.5 rounded-full text-xs font-bold transition-all"
-                  style={flavour === f
-                    ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC", boxShadow: `0 2px 8px rgba(139,37,0,0.3)` }
-                    : { background: BROWN.bgDeep, color: BROWN.text, border: `1px solid ${BROWN.border}50` }}>
-                  {f}
-                </button>
-              ))}
+              {FLAVOURS.map(f => {
+                const isSelected = selectedFlavours.includes(f);
+                const isDisabled = selectedFlavours.length >= 2 && !isSelected;
+                return (
+                  <button key={f} onClick={() => toggleFlavour(f)}
+                    disabled={isDisabled}
+                    className="px-3 py-1.5 rounded-full text-xs font-bold transition-all"
+                    style={isSelected
+                      ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC", boxShadow: `0 2px 8px rgba(139,37,0,0.3)` }
+                      : { background: BROWN.bgDeep, color: isDisabled ? BROWN.muted : BROWN.text, border: `1px solid ${BROWN.border}50`, opacity: isDisabled ? 0.4 : 1 }
+                    }>
+                    {f}
+                  </button>
+                );
+              })}
             </div>
+            {selectedFlavours.length >= 2 && (
+              <p className="text-[11px] mt-1.5 font-semibold" style={{ color: BROWN.muted }}>
+                ✓ Max 2 flavours selected
+              </p>
+            )}
           </div>
 
           {/* ── MILK TYPE ── */}
           <div className="mb-5">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-black tracking-widest uppercase" style={{ color: BROWN.beige }}>
-                ✦ Milk Type
-              </p>
+              <p className="text-xs font-black tracking-widest uppercase" style={{ color: BROWN.beige }}>✦ Milk Type</p>
             </div>
             <div className="flex gap-2">
               {MILK_OPTIONS.map(m => (
                 <button key={m.label} onClick={() => setMilk(m.label)}
-                  className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all"
+                  className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all flex flex-col items-center"
                   style={milk === m.label
                     ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC" }
                     : { background: BROWN.bgDeep, color: BROWN.text, border: `1px solid ${BROWN.border}50` }}>
                   {m.label}
-                  {m.extra > 0 && (
-                    <span className="block text-[10px] font-semibold mt-0.5 opacity-80">+₹{m.extra}</span>
-                  )}
-                  {m.extra === 0 && (
-                    <span className="block text-[10px] font-semibold mt-0.5 opacity-60">Free</span>
-                  )}
+                  <span className="text-[10px] mt-0.5 opacity-80">{m.extra > 0 ? `+₹${m.extra}` : "Free"}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* ── EXTRA COFFEE SHOT ── */}
+          {/* ── EXTRA SHOT ── */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-black tracking-widest uppercase" style={{ color: BROWN.beige }}>
-                ✦ Extra Coffee Shot
-              </p>
+              <p className="text-xs font-black tracking-widest uppercase" style={{ color: BROWN.beige }}>✦ Extra Coffee Shot</p>
               <span className="text-xs font-bold px-2 py-0.5 rounded-full"
                     style={{ background: BROWN.bgDeep, color: BROWN.muted }}>+₹50</span>
             </div>
-            <button
-              onClick={() => setExtraShot(!extraShot)}
+            <button onClick={() => setExtraShot(!extraShot)}
               className="w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2"
               style={extraShot
                 ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC" }
@@ -156,14 +155,13 @@ export default function FlavourPicker({ itemName, itemPrice, category, onConfirm
           {/* ── PRICE SUMMARY ── */}
           <div className="rounded-xl p-3 mb-5" style={{ background: BROWN.bgDeep, border: `1px solid ${BROWN.border}30` }}>
             <div className="flex justify-between text-xs mb-1" style={{ color: BROWN.muted }}>
-              <span>Base price</span>
-              <span>₹{itemPrice ?? 0}</span>
+              <span>Base price</span><span>₹{itemPrice ?? 0}</span>
             </div>
-            {flavour && (
-              <div className="flex justify-between text-xs mb-1" style={{ color: BROWN.muted }}>
-                <span>{flavour}</span><span>+₹20</span>
+            {selectedFlavours.map(f => (
+              <div key={f} className="flex justify-between text-xs mb-1" style={{ color: BROWN.muted }}>
+                <span>{f}</span><span>+₹20</span>
               </div>
-            )}
+            ))}
             {milk === "Oat Milk" && (
               <div className="flex justify-between text-xs mb-1" style={{ color: BROWN.muted }}>
                 <span>Oat Milk</span><span>+₹50</span>
@@ -174,9 +172,9 @@ export default function FlavourPicker({ itemName, itemPrice, category, onConfirm
                 <span>Extra Shot</span><span>+₹50</span>
               </div>
             )}
-            <div className="flex justify-between font-black mt-2 pt-2" style={{ borderTop: `1px solid ${BROWN.border}30`, color: BROWN.beige }}>
-              <span>Total</span>
-              <span>₹{finalPrice ?? 0}</span>
+            <div className="flex justify-between font-black mt-2 pt-2"
+                 style={{ borderTop: `1px solid ${BROWN.border}30`, color: BROWN.beige }}>
+              <span>Total</span><span>₹{finalPrice ?? 0}</span>
             </div>
           </div>
 
