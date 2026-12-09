@@ -6,6 +6,7 @@ import { useState } from "react";
 import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burgers, salads, sandwiches, pastas, pastaAddOn, sides, desserts, chais } from "@/app/_lib/menuData";
 import { useCart } from "@/app/_lib/CartContext";
 import CartDrawer from "@/app/_components/CartDrawer";
+import FlavourPicker from "@/app/_components/FlavourPicker";
 
 // Brown from the actual menu images: #B53A00 warm medium chocolate
 const BROWN = {
@@ -139,6 +140,17 @@ export default function MenuContent() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { addItem } = useCart();
 
+  // Flavour picker state
+  const [flavourItem, setFlavourItem] = useState<{ name: string; price: number | null; category: string } | null>(null);
+
+  const handleAddItem = (item: { name: string; price: number | null; category: string }) => {
+    if (item.category === "hot-coffee") {
+      setFlavourItem(item); // Show flavour picker
+    } else {
+      addItem(item);
+    }
+  };
+
   if (!activeCategory) {
     return (
       <CategoryLanding
@@ -200,7 +212,7 @@ export default function MenuContent() {
       {/* ── CATEGORY CONTENT ── */}
       <div className="relative z-10 max-w-xl mx-auto px-4 pt-6 pb-20"
            style={{ borderLeft: `1px solid ${BROWN.border}50`, borderRight: `1px solid ${BROWN.border}50` }}>
-        <CategorySection id={activeCategory} BROWN={BROWN} addItem={addItem} />
+        <CategorySection id={activeCategory} BROWN={BROWN} addItem={handleAddItem} />
       </div>
 
       {/* Footer */}
@@ -213,6 +225,17 @@ export default function MenuContent() {
 
       {/* Cart Drawer */}
       <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} />
+
+      {/* Flavour picker modal */}
+      {flavourItem && (
+        <FlavourPicker
+          itemName={flavourItem.name}
+          itemPrice={flavourItem.price}
+          category={flavourItem.category}
+          onConfirm={(name, price) => addItem({ name, price, category: flavourItem.category })}
+          onClose={() => setFlavourItem(null)}
+        />
+      )}
     </main>
   );
 }

@@ -33,9 +33,9 @@ export interface MenuCategory {
 
 // ── WRAPS — sorted by regular price low→high ──
 export const wraps: WrapItem[] = [
-  { name: "Aloo Patty Wrap",          description: "Crispy potato patty with chutneys, onions & fresh herbs.",                          regular: 149, jumbo: 169, image: "/wraps/Aloo_Tikki_Wrap.jpg",          isVeg: true  },
-  { name: "Veggie Patty Wrap",        description: "Juicy veggie patty loaded with fresh greens and house sauce.",                      regular: 149, jumbo: 169, image: "/wraps/veggie_patty.jpg",              isVeg: true  },
-  { name: "Paneer Tandoori Wrap",        description: "Smoky grilled paneer with tandoori spices, onions & mint chutney.",                 regular: 159, jumbo: 179, image: "/wraps/paneer_tikka.jpg",              isVeg: true  },
+  { name: "Aloo Patty Wrap",          description: "Crispy potato patty with chutneys, onions & fresh herbs.",                         regular: 149, jumbo: 169, image: "/wraps/Aloo_Tikki_Wrap.jpg",            isVeg: true  },
+  { name: "Veggie Patty Wrap",        description: "Juicy veggie patty loaded with fresh greens and house sauce.",                     regular: 149, jumbo: 169, image: "/wraps/veggie_patty.jpg",               isVeg: true  },
+  { name: "Paneer Tandoori Wrap",     description: "Smoky grilled paneer with tandoori spices, onions & mint chutney.",                regular: 159, jumbo: 179, image: "/wraps/paneer_tikka.jpg",               isVeg: true  },
   { name: "Paneer Peri Peri Wrap",    description: "Spiced paneer with fiery peri peri sauce, lettuce & fresh veggies.",               regular: 159, jumbo: 179, image: "/wraps/paneer_periperi.jpg",            isVeg: true  },
   { name: "Falafel Patty Wrap",       description: "Crispy falafel with hummus, pickles, lettuce & tahini drizzle.",                   regular: 169, jumbo: 189, image: "/wraps/falafal_wrap.jpg",               isVeg: true  },
   { name: "Hara Bhara Patty Wrap",    description: "Wholesome green patty with spinach, peas & mint mayo.",                            regular: 169, jumbo: 199, image: "/wraps/hara_bhara.jpg",                 isVeg: true  },
@@ -141,17 +141,17 @@ export const mocktails: MocktailItem[] = [
 
 // ── SHAKES — sorted low→high ──
 export const shakes: ShakeItem[] = [
-  { name: "Oreo Shake",           description: "Thick creamy shake loaded with crushed Oreo cookies.",                           price: 139, image: "/shakes/oreo_shake_new.jpg"           },
-  { name: "Banoffee Shake",       description: "Banana & toffee blended into a dreamy creamy shake.",                            price: 149, image: "/shakes/banoffee_shake_new.jpg"       },
-  { name: "Bubblegum Shake",      description: "Fun pastel bubblegum shake, sweet & playful.",                                   price: 149, image: "/shakes/bubblegum_shake_new.jpg"      },
-  { name: "Iced Chocolate Shake", description: "Classic rich chocolate shake served cold & thick.",                              price: 149, image: "/shakes/iced_chocolate_shake_new.jpg" },
-  { name: "Kit Kat Shake",        description: "Creamy shake with crunchy Kit Kat pieces blended in.",                           price: 159, image: "/shakes/kitkat_shake_new.jpg"         },
-  { name: "Mango Colada Shake",   description: "Tropical mango with a creamy colada twist.",                                     price: 159, image: "/shakes/mango_colada_shake_new.jpg"   },
-  { name: "Mix Berry Shake",      description: "A blend of fresh berries in a thick, fruity shake.",                             price: 179, image: "/shakes/mix_berry_shake_new.jpg"      },
-  { name: "Strawberry Shake",     description: "Classic thick strawberry shake, sweet & creamy.",                                price: 179, image: "/shakes/strawberry_shake_new.jpg"     },
-  { name: "Nutella Shake",        description: "Rich & indulgent Nutella hazelnut chocolate shake.",                              price: 199, image: "/shakes/nutella_shake_new.jpg"        },
-  { name: "Lotus Biscoff Shake",  description: "Velvety shake with caramelised Lotus Biscoff crunch.",                           price: 199, image: "/shakes/lotus_biscoff_shake_new.jpg"  },
-  { name: "Dubai Kunafa Shake",   description: "Inspired by viral Dubai chocolate kunafa — rich & indulgent.",                   price: 199, image: "/shakes/dubai_kunafa_shake_new.jpg"   },
+  { name: "Oreo Shake",           description: "Thick creamy shake loaded with crushed Oreo cookies.",                           price: 139, image: "/shakes/oreo_shake.jpg"           },
+  { name: "Banoffee Shake",       description: "Banana & toffee blended into a dreamy creamy shake.",                            price: 149, image: "/shakes/banoffee_shake.jpg"       },
+  { name: "Bubblegum Shake",      description: "Fun pastel bubblegum shake, sweet & playful.",                                   price: 149, image: "/shakes/bubblegum_shake.jpg"      },
+  { name: "Iced Chocolate Shake", description: "Classic rich chocolate shake served cold & thick.",                              price: 149, image: "/shakes/iced_chocolate_shake.jpg" },
+  { name: "Kit Kat Shake",        description: "Creamy shake with crunchy Kit Kat pieces blended in.",                           price: 159, image: "/shakes/kitkat_shake.jpg"         },
+  { name: "Mango Colada Shake",   description: "Tropical mango with a creamy colada twist.",                                     price: 159, image: "/shakes/mango_colada_shake.jpg"   },
+  { name: "Mix Berry Shake",      description: "A blend of fresh berries in a thick, fruity shake.",                             price: 179, image: "/shakes/mix_berry_shake.jpg"      },
+  { name: "Strawberry Shake",     description: "Classic thick strawberry shake, sweet & creamy.",                                price: 179, image: "/shakes/strawberry_shake.jpg"     },
+  { name: "Nutella Shake",        description: "Rich & indulgent Nutella hazelnut chocolate shake.",                              price: 199, image: "/shakes/nutella_shake.jpg"        },
+  { name: "Lotus Biscoff Shake",  description: "Velvety shake with caramelised Lotus Biscoff crunch.",                           price: 199, image: "/shakes/lotus_biscoff_shake.jpg"  },
+  { name: "Dubai Kunafa Shake",   description: "Inspired by viral Dubai chocolate kunafa — rich & indulgent.",                   price: 199, image: "/shakes/dubai_kunafa_shake.jpg"   },
 ];
 
 export interface PizzaItem    { name: string; description: string; price: number; image: string; isVeg: boolean; }
