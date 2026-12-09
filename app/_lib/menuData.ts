@@ -81,7 +81,7 @@ export const menuCategories: MenuCategory[] = [
       { name: "Hot Chocolate", description: "Rich velvety hot chocolate made with real cocoa & steamed milk.",                  price: 149, image: "/drinks/hot_chocolate_new.jpg"  },
       { name: "Flat White",    description: "Rich espresso with velvety steamed milk for a smooth, balanced taste.",            price: 159, image: "/drinks/flat_white.jpg"         },
     ],
-    flavourNote: "Add any flavour shot for +₹20",
+    flavourNote: undefined,
   },
   {
     id: "cafe-frappe",
