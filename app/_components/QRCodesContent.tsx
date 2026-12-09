@@ -10,24 +10,20 @@ export default function QRCodesContent() {
   const [baseUrl, setBaseUrl] = useState("");
 
   useEffect(() => {
-    // Derive base URL on the client so QR codes point to the correct host
     setBaseUrl(window.location.origin);
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#2D1A0A] px-4 py-10">
+    <main className="min-h-screen px-4 py-10" style={{ background: "linear-gradient(160deg, #F5E6CC 0%, #EDD5A8 100%)" }}>
       {/* Header */}
       <div className="max-w-5xl mx-auto mb-10 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#D4A96A]">Table QR Codes</h1>
-          <p className="text-[#A07850] mt-1 text-sm">
+          <h1 className="text-3xl font-bold" style={{ color: "#8B2500" }}>Table QR Codes</h1>
+          <p className="mt-1 text-sm" style={{ color: "#C4511A" }}>
             Print each QR code and place it on the corresponding table.
           </p>
         </div>
-        <Link
-          href="/"
-          className="text-[#D4A96A] text-sm hover:text-[#C8955A] transition-colors"
-        >
+        <Link href="/" className="text-sm font-semibold transition-colors" style={{ color: "#8B2500" }}>
           ← Back
         </Link>
       </div>
