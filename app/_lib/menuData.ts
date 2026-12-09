@@ -93,7 +93,7 @@ export const menuCategories: MenuCategory[] = [
       { name: "Iced Mocha",      description: "Espresso, chocolate, chilled milk & ice. Rich, creamy & indulgent.",                price: 149, image: "/drinks/iced_mocha_new.jpg"       },
       { name: "Brownie Frappe",  description: "Rich brownie, chocolate, coffee, chilled milk & ice. Creamy, fudgy & irresistible.", price: 179, image: "/drinks/brownie_frappe_new.jpg"    },
     ],
-    flavourNote: "Vanilla · Hazelnut · Caramel · Rose Pistachio · Irish · Roasted Hazelnut · Tiramisu · Cheese Cake",
+    flavourNote: undefined,
   },
   {
     id: "matcha",
