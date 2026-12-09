@@ -37,6 +37,31 @@ export const ADDON_CONFIG: Record<string, AddOnSection[]> = {
       ],
     },
   ],
+  "subs": [
+    {
+      title: "Add-Ons",
+      type: "multi",
+      options: [
+        { label: "Extra Cheese", price: 20, emoji: "🧀" },
+      ],
+    },
+    {
+      title: "Choice of Sauce",
+      type: "multi",
+      options: [
+        { label: "Thousand Island",    price: 0, emoji: "🫙" },
+        { label: "Sweet Onion",        price: 0, emoji: "🫙" },
+        { label: "Fat Free",           price: 0, emoji: "🫙" },
+        { label: "Sweet Chilli",       price: 0, emoji: "🫙" },
+        { label: "BBQ",                price: 0, emoji: "🫙" },
+        { label: "All Sauce",          price: 0, emoji: "🫙" },
+        { label: "Chipotle Southwest", price: 0, emoji: "🫙" },
+        { label: "Chef's Choice",      price: 0, emoji: "🫙" },
+        { label: "Mayonnaise",         price: 0, emoji: "🫙" },
+        { label: "Harissa",            price: 0, emoji: "🫙" },
+      ],
+    },
+  ],
   "salads": [
     {
       title: "Protein Add-Ons",
