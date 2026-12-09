@@ -7,6 +7,7 @@ import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burge
 import { useCart } from "@/app/_lib/CartContext";
 import CartDrawer from "@/app/_components/CartDrawer";
 import FlavourPicker from "@/app/_components/FlavourPicker";
+import PastaPicker from "@/app/_components/PastaPicker";
 
 // Brown from the actual menu images: #B53A00 warm medium chocolate
 const BROWN = {
@@ -142,10 +143,14 @@ export default function MenuContent() {
 
   // Flavour picker state
   const [flavourItem, setFlavourItem] = useState<{ name: string; price: number | null; category: string } | null>(null);
+  // Pasta picker state
+  const [pastaItem, setPastaItem] = useState<{ name: string; price: number | null; category: string } | null>(null);
 
   const handleAddItem = (item: { name: string; price: number | null; category: string }) => {
     if (item.category === "hot-coffee" || item.category === "cafe-frappe") {
-      setFlavourItem(item); // Show customisation picker
+      setFlavourItem(item);
+    } else if (item.category === "pasta") {
+      setPastaItem(item);
     } else {
       addItem(item);
     }
@@ -234,6 +239,16 @@ export default function MenuContent() {
           category={flavourItem.category}
           onConfirm={(name, price, _addons) => addItem({ name, price, category: flavourItem.category })}
           onClose={() => setFlavourItem(null)}
+        />
+      )}
+
+      {pastaItem && (
+        <PastaPicker
+          itemName={pastaItem.name}
+          itemPrice={pastaItem.price}
+          category={pastaItem.category}
+          onConfirm={(name, price) => addItem({ name, price, category: pastaItem.category })}
+          onClose={() => setPastaItem(null)}
         />
       )}
     </main>
