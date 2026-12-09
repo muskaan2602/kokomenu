@@ -30,6 +30,14 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
   const placeOrder = async () => {
     if (!isValidTable || items.length === 0) return;
     setPlacing(true);
+    
+    // Debug: check env vars are loaded
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+      alert("Supabase not configured. Please add environment variables to Vercel.");
+      setPlacing(false);
+      return;
+    }
+
     const { error } = await supabase.from("orders").insert({
       table_number: tableNumber,
       items,
@@ -42,7 +50,8 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
       clearCart();
       setTimeout(() => { setSuccess(false); setOpen(false); }, 3000);
     } else {
-      alert("Failed to place order. Please try again.");
+      console.error("Order error:", error);
+      alert(`Order failed: ${error.message || "Please check your connection and try again."}`);
     }
   };
 
