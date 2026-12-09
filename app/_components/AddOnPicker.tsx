@@ -37,74 +37,30 @@ export const ADDON_CONFIG: Record<string, AddOnSection[]> = {
       ],
     },
   ],
-  "burgers": [
-    {
-      title: "Add-Ons",
-      type: "multi",
-      options: [
-        { label: "Extra Cheese",  price: 30, emoji: "🧀" },
-        { label: "Extra Patty",   price: 50, emoji: "🍔" },
-        { label: "Extra Sauce",   price: 20, emoji: "🫙" },
-      ],
-    },
-  ],
-  "wraps": [
-    {
-      title: "Add-Ons",
-      type: "multi",
-      options: [
-        { label: "Extra Cheese",  price: 30, emoji: "🧀" },
-        { label: "Extra Sauce",   price: 20, emoji: "🫙" },
-      ],
-    },
-  ],
-  "subs": [
-    {
-      title: "Add-Ons",
-      type: "multi",
-      options: [
-        { label: "Extra Cheese",  price: 30, emoji: "🧀" },
-        { label: "Extra Sauce",   price: 20, emoji: "🫙" },
-      ],
-    },
-  ],
   "salads": [
     {
-      title: "Add-Ons",
+      title: "Protein Add-Ons",
       type: "multi",
       options: [
-        { label: "Extra Dressing", price: 20, emoji: "🫙" },
-        { label: "Extra Protein",  price: 50, emoji: "💪" },
+        { label: "Extra Chicken", price: 30, emoji: "🍗" },
+        { label: "Egg",           price: 20, emoji: "🥚" },
+        { label: "Salami",        price: 30, emoji: "🥩" },
       ],
     },
-  ],
-  "sandwiches": [
     {
-      title: "Add-Ons",
+      title: "Choice of Sauce",
       type: "multi",
       options: [
-        { label: "Extra Cheese",  price: 30, emoji: "🧀" },
-        { label: "Extra Sauce",   price: 20, emoji: "🫙" },
-      ],
-    },
-  ],
-  "sides": [
-    {
-      title: "Add-Ons",
-      type: "multi",
-      options: [
-        { label: "Extra Cheese Sauce", price: 30, emoji: "🧀" },
-        { label: "Extra Dip",          price: 20, emoji: "🫙" },
-      ],
-    },
-  ],
-  "desserts": [
-    {
-      title: "Add-Ons",
-      type: "multi",
-      options: [
-        { label: "Extra Cream",   price: 30, emoji: "🍦" },
-        { label: "Extra Sauce",   price: 20, emoji: "🍯" },
+        { label: "Thousand Island",    price: 0, emoji: "🫙" },
+        { label: "Sweet Onion",        price: 0, emoji: "🫙" },
+        { label: "Fat Free",           price: 0, emoji: "🫙" },
+        { label: "Sweet Chilli",       price: 0, emoji: "🫙" },
+        { label: "BBQ",                price: 0, emoji: "🫙" },
+        { label: "All Sauce",          price: 0, emoji: "🫙" },
+        { label: "Chipotle Southwest", price: 0, emoji: "🫙" },
+        { label: "Chef's Choice",      price: 0, emoji: "🫙" },
+        { label: "Mayonnaise",         price: 0, emoji: "🫙" },
+        { label: "Harissa",            price: 0, emoji: "🫙" },
       ],
     },
   ],
