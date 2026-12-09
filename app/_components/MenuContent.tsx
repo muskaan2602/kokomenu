@@ -415,14 +415,6 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
           <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />
         ))}
       </div>
-      <div className="mt-4 rounded-xl p-4 flex items-center gap-3" style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}50` }}>
-        <span className="text-lg">🧀</span>
-        <div className="inline-block">
-          <span className="text-sm font-semibold" style={{ color: BROWN.text }}>Cheese Add-On </span>
-          <span className="text-base font-black" style={{ color: BROWN.beige }}>+₹40</span>
-          <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, transparent)` }} />
-        </div>
-      </div>
     </div>
   );
 
