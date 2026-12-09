@@ -37,6 +37,25 @@ export const ADDON_CONFIG: Record<string, AddOnSection[]> = {
       ],
     },
   ],
+  "wraps": [
+    {
+      title: "Wrap Type",
+      type: "single",
+      options: [
+        { label: "Multigrain Wrap", price: 0, emoji: "🌾" },
+        { label: "Tortilla Wrap",   price: 0, emoji: "🫓" },
+      ],
+    },
+    {
+      title: "Add-Ons",
+      type: "multi",
+      options: [
+        { label: "Extra Chicken",      price: 30, emoji: "🍗" },
+        { label: "Extra Paneer",       price: 30, emoji: "🧆" },
+        { label: "Extra Cheese Slice", price: 30, emoji: "🧀" },
+      ],
+    },
+  ],
   "subs": [
     {
       title: "Add-Ons",
@@ -103,8 +122,16 @@ export default function AddOnPicker({ itemName, itemPrice, category, onConfirm, 
   const sections = ADDON_CONFIG[category] || [];
   const [selected, setSelected] = useState<Record<string, boolean>>({});
 
-  const toggle = (label: string) => {
-    setSelected(prev => ({ ...prev, [label]: !prev[label] }));
+  const toggle = (label: string, type: "single" | "multi", sectionOptions: AddOnOption[]) => {
+    if (type === "single") {
+      // Deselect all in this section then select this one
+      const newSelected = { ...selected };
+      sectionOptions.forEach(o => { newSelected[o.label] = false; });
+      newSelected[label] = !selected[label];
+      setSelected(newSelected);
+    } else {
+      setSelected(prev => ({ ...prev, [label]: !prev[label] }));
+    }
   };
 
   const selectedAddons = Object.entries(selected).filter(([, v]) => v).map(([k]) => k);
@@ -147,7 +174,7 @@ export default function AddOnPicker({ itemName, itemPrice, category, onConfirm, 
                 {section.options.map(opt => {
                   const isSelected = !!selected[opt.label];
                   return (
-                    <button key={opt.label} onClick={() => toggle(opt.label)}
+                    <button key={opt.label} onClick={() => toggle(opt.label, section.type, section.options)}
                       className="py-3 rounded-xl font-bold text-sm transition-all active:scale-95 flex flex-col items-center"
                       style={isSelected
                         ? { background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: "#F5E6CC", boxShadow: `0 2px 8px rgba(139,37,0,0.25)` }
