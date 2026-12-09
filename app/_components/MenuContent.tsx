@@ -260,7 +260,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
           <div className="flex">
             <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
               <Image src={c.image} alt={c.name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(to right, transparent 40%, rgba(245,230,204,0.6) 100%)` }} />
             </div>
             <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
               <div>
@@ -433,7 +433,7 @@ function WrapCard({ wrap, BROWN, onAdd }: { wrap: import("@/app/_lib/menuData").
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }}
+            style={{ background: `linear-gradient(to right, transparent 40%, rgba(245,230,204,0.6) 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -531,7 +531,7 @@ function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").Sub
           />
           <div
             className="absolute inset-0"
-            style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }}
+            style={{ background: `linear-gradient(to right, transparent 40%, rgba(245,230,204,0.6) 100%)` }}
           />
           {/* Veg/Non-veg dot */}
           <div
@@ -616,7 +616,7 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
             sizes="144px"
           />
           <div className="absolute inset-0"
-               style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
+               style={{ background: `linear-gradient(to right, transparent 40%, rgba(245,230,204,0.6) 100%)` }} />
         </div>
         <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
           <div>
@@ -664,7 +664,7 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }:
       <div className="flex">
         <div className="relative w-36 h-44 shrink-0 overflow-hidden rounded-l-2xl">
           <Image src={image} alt={name} fill className="object-cover scale-105 hover:scale-110 transition-transform duration-700" sizes="144px" />
-          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, rgba(196,81,26,0.05) 0%, ${BROWN.bg}99 100%)` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(to right, transparent 40%, rgba(245,230,204,0.6) 100%)` }} />
           <div className="absolute top-2 left-2 w-5 h-5 rounded-sm flex items-center justify-center"
                style={{ background: '#EDD5A8', border: `2px solid ${isVeg ? "#22c55e" : "#ef4444"}` }}>
             <div className={`w-2.5 h-2.5 rounded-full ${isVeg ? "bg-green-500" : "bg-red-500"}`} />
