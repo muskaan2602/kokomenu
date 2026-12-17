@@ -62,7 +62,7 @@ export default function QRCodeCard({ tableNumber, baseUrl }: QRCodeCardProps) {
           value={menuUrl}
           size={150}
           bgColor="#000000"
-          fgColor="#AAAAAA"
+          fgColor="#CCCCCC"
           level="M"
         />
       </div>
