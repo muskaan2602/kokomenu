@@ -56,13 +56,13 @@ export default function QRCodeCard({ tableNumber, baseUrl }: QRCodeCardProps) {
         Table {tableNumber}
       </div>
 
-      <div className="bg-white p-3 rounded-xl" style={{ border: "1px solid #EDD5A8" }}>
+      <div className="bg-black p-3 rounded-xl" style={{ border: "1px solid #333" }}>
         <QRCodeSVG
           id={`qr-table-${tableNumber}`}
           value={menuUrl}
           size={150}
-          bgColor="#ffffff"
-          fgColor="#8B2500"
+          bgColor="#000000"
+          fgColor="#AAAAAA"
           level="M"
         />
       </div>
