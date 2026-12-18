@@ -19,9 +19,11 @@ const BROWN = {
 interface CartDrawerProps {
   tableNumber: number | null;
   isValidTable: boolean;
+  isTakeaway?: boolean;
+  orderNum?: string | null;
 }
 
-export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProps) {
+export default function CartDrawer({ tableNumber, isValidTable, isTakeaway, orderNum }: CartDrawerProps) {
   const { items, note, setNote, removeItem, updateQty, clearCart, totalItems, totalPrice } = useCart();
   const [open, setOpen] = useState(false);
   const [placing, setPlacing] = useState(false);
@@ -39,9 +41,9 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
     }
 
     const { error } = await supabase.from("orders").insert({
-      table_number: tableNumber,
+      table_number: isTakeaway ? 0 : tableNumber,
       items,
-      note: note || null,
+      note: isTakeaway ? `TAKEAWAY ${orderNum ?? ""} ${note || ""}`.trim() : (note || null),
       status: "pending",
     });
     setPlacing(false);
@@ -105,7 +107,9 @@ export default function CartDrawer({ tableNumber, isValidTable }: CartDrawerProp
                 <div className="text-center py-12">
                   <div className="text-5xl mb-4">✅</div>
                   <h3 className="text-xl font-black mb-2" style={{ color: BROWN.beige }}>Order Placed!</h3>
-                  <p className="text-sm" style={{ color: BROWN.text }}>We&apos;ll bring it to Table {tableNumber} shortly.</p>
+                  <p className="text-sm" style={{ color: BROWN.text }}>
+                    {isTakeaway ? "Your takeaway order has been placed!" : `We'll bring it to Table ${tableNumber} shortly.`}
+                  </p>
                 </div>
               )}
 

@@ -52,9 +52,11 @@ const ALL_CATEGORIES = [
 ];
 
 // ── CATEGORY LANDING PAGE ──
-function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
+function CategoryLanding({ tableNumber, isValidTable, isTakeaway, orderNum, onSelect }: {
   tableNumber: number | null;
   isValidTable: boolean;
+  isTakeaway?: boolean;
+  orderNum?: string | null;
   onSelect: (id: string) => void;
 }) {
   return (
@@ -84,7 +86,9 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
           {isValidTable && (
             <div className="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-full"
                  style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})` }}>
-              <span className="text-sm font-black" style={{ color: BROWN.bgDeep }}>Table {tableNumber}</span>
+              <span className="text-sm font-black" style={{ color: BROWN.bgDeep }}>
+                {isTakeaway ? `🥡 Takeaway ${orderNum ?? ""}` : `Table ${tableNumber}`}
+              </span>
             </div>
           )}
 
@@ -137,8 +141,11 @@ function CategoryLanding({ tableNumber, isValidTable, onSelect }: {
 export default function MenuContent() {
   const searchParams = useSearchParams();
   const tableParam = searchParams.get("table");
+  const typeParam = searchParams.get("type");
+  const isTakeaway = typeParam === "takeaway";
+  const orderNum = searchParams.get("order");
   const tableNumber = tableParam ? parseInt(tableParam, 10) : null;
-  const isValidTable = tableNumber !== null && tableNumber >= 1 && tableNumber <= 8;
+  const isValidTable = isTakeaway || (tableNumber !== null && tableNumber >= 1 && tableNumber <= 8);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { addItem } = useCart();
 
@@ -168,6 +175,8 @@ export default function MenuContent() {
       <CategoryLanding
         tableNumber={tableNumber}
         isValidTable={isValidTable}
+        isTakeaway={isTakeaway}
+        orderNum={orderNum}
         onSelect={(id) => { setActiveCategory(id); window.scrollTo(0, 0); }}
       />
     );
@@ -212,12 +221,15 @@ export default function MenuContent() {
           </div>
 
           {/* Table badge */}
-          {isValidTable ? (
+          {isValidTable && (
             <div className="px-3 py-1.5 rounded-xl"
                  style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})` }}>
-              <span className="text-xs font-black" style={{ color: BROWN.bgDeep }}>T{tableNumber}</span>
+              <span className="text-xs font-black" style={{ color: BROWN.bgDeep }}>
+                {isTakeaway ? `🥡 Takeaway` : `T${tableNumber}`}
+              </span>
             </div>
-          ) : <div className="w-16" />}
+          )}
+          {!isValidTable && <div className="w-16" />}
         </div>
       </header>
 
@@ -236,7 +248,7 @@ export default function MenuContent() {
       </footer>
 
       {/* Cart Drawer */}
-      <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} />
+      <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} isTakeaway={isTakeaway} orderNum={orderNum} />
 
       {/* Flavour picker modal */}
       {flavourItem && (

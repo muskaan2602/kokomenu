@@ -33,7 +33,8 @@ export interface MenuCategory {
 
 // ── WRAPS — sorted by regular price low→high ──
 export const wraps: WrapItem[] = [
-  { name: "Aloo Patty Wrap",          description: "Crispy potato patty with chutneys, onions & fresh herbs.",                         regular: 149, jumbo: 169, image: "/wraps/Aloo_Tikki_Wrap.jpg",            isVeg: true  },
+  { name: "Aloo Patty Wrap",          description: "Crispy potato patty with chutneys, onions & fresh herbs.",                         regular: 149, jumbo: 169, image: "/wraps/Aloo_Tikki_Wrap.jpg",          
+      isVeg: true  },
   { name: "Veggie Patty Wrap",        description: "Juicy veggie patty loaded with fresh greens and house sauce.",                     regular: 149, jumbo: 169, image: "/wraps/veggie_patty.jpg",               isVeg: true  },
   { name: "Paneer Tandoori Wrap",     description: "Smoky grilled paneer with tandoori spices, onions & mint chutney.",                regular: 159, jumbo: 179, image: "/wraps/paneer_tikka.jpg",               isVeg: true  },
   { name: "Paneer Peri Peri Wrap",    description: "Spiced paneer with fiery peri peri sauce, lettuce & fresh veggies.",               regular: 159, jumbo: 179, image: "/wraps/paneer_periperi.jpg",            isVeg: true  },
@@ -198,7 +199,7 @@ export const salads: SaladItem[] = [
 
 // ── SANDWICHES — sorted low→high ──
 export const sandwiches: SandwichItem[] = [
-  { name: "Bombay Sandwich",        description: "Classic Mumbai street-style sandwich with potatoes, chutneys & masala.",   price: 119, image: "/sandwich/bombay_sandwich_new.jpg",        isVeg: true  },
+  { name: "Bombay Sandwich",        description: "Classic Mumbai street-style sandwich with potatoes, chutneys & masala.",   price: 119, image: "/sandwich/bombay_sandwich.jpg",        isVeg: true  },
   { name: "Classic Veg Sandwich",   description: "Fresh vegetables, cheese & house sauce in toasted bread.",                 price: 139, image: "/sandwich/classic_veg_sandwich.jpg",   isVeg: true  },
   { name: "Paneer Sandwich",        description: "Spiced paneer filling with veggies & mint chutney in toasted bread.",      price: 149, image: "/sandwich/paneer_sandwich.jpg",        isVeg: true  },
   { name: "Two Tier Sandwich",      description: "A double-decker loaded sandwich with layers of fresh fillings & sauces.",  price: 159, image: "/sandwich/two_tier_sandwich.jpg",     isVeg: true  },
@@ -211,7 +212,7 @@ export const pastas: PastaItem[] = [
   { name: "Alfredo Pasta",   description: "Classic creamy white sauce pasta with garlic & parmesan.",                        price: 209, image: "/pasta/alfredo_pasta.jpg"      },
   { name: "Alio Olio Pasta", description: "Classic Italian garlic & olive oil pasta with chilli flakes & parsley.",          price: 209, image: "/pasta/alio_olio_pasta.jpg"    },
   { name: "Mix Sauce Pasta", description: "A rich blend of red & white sauce tossed with veggies & herbs.",                  price: 229, image: "/pasta/mix_sauce_pasta.jpg"    },
-  { name: "Makhni Pasta",    description: "Desi twist — pasta in a rich, spiced butter tomato makhni sauce.",                price: 229, image: "/pasta/makhni_pasta_new.jpg"       },
+  { name: "Makhni Pasta",    description: "Desi twist — pasta in a rich, spiced butter tomato makhni sauce.",                price: 229, image: "/pasta/makhni_pasta.jpg"       },
   { name: "Chef Special Mushroom Pasta",  description: "Earthy sautéed mushrooms in a creamy garlic sauce with herbs.",                   price: 249, image: "/pasta/mushroom_pasta.jpg"     },
   { name: "Pesto Pasta",     description: "Fresh basil pesto tossed with pasta, pine nuts & parmesan.",                      price: 259, image: "/pasta/pesto_pasta.jpg"        },
 ];
