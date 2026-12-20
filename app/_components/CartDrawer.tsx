@@ -21,9 +21,11 @@ interface CartDrawerProps {
   isValidTable: boolean;
   isTakeaway?: boolean;
   orderNum?: string | null;
+  customerName?: string;
+  customerPhone?: string;
 }
 
-export default function CartDrawer({ tableNumber, isValidTable, isTakeaway, orderNum }: CartDrawerProps) {
+export default function CartDrawer({ tableNumber, isValidTable, isTakeaway, orderNum, customerName, customerPhone }: CartDrawerProps) {
   const { items, note, setNote, removeItem, updateQty, clearCart, totalItems, totalPrice } = useCart();
   const [open, setOpen] = useState(false);
   const [placing, setPlacing] = useState(false);
@@ -45,6 +47,8 @@ export default function CartDrawer({ tableNumber, isValidTable, isTakeaway, orde
       items,
       note: isTakeaway ? `TAKEAWAY ${orderNum ?? ""} ${note || ""}`.trim() : (note || null),
       status: "pending",
+      customer_name: customerName || null,
+      customer_phone: customerPhone || null,
     });
     setPlacing(false);
     if (!error) {

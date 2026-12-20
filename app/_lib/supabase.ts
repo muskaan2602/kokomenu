@@ -19,4 +19,6 @@ export interface Order {
   note: string | null;
   status: "pending" | "done";
   created_at: string;
+  customer_name?: string | null;
+  customer_phone?: string | null;
 }

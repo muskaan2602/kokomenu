@@ -145,7 +145,9 @@ export default function ManagerContent() {
             <div class="cafe-sub">CAFE &amp; BAKERS</div>
           </div>
           <div class="info">
-            <div>${isTakeaway ? "🥡 <span>Takeaway Order</span>" : `Table: <span>${order.table_number}</span>`}</div>
+            <div>${isTakeaway ? `🥡 <span>Takeaway Order</span>` : `Table: <span>${order.table_number}</span>`}</div>
+            ${order.customer_name ? `<div>Name: <span>${order.customer_name}</span></div>` : ""}
+            ${order.customer_phone ? `<div>Phone: <span>${order.customer_phone}</span></div>` : ""}
             <div>Date: <span>${time}</span></div>
           </div>
           <table>
@@ -183,8 +185,12 @@ export default function ManagerContent() {
             <div>
               <p className="font-black text-base" style={{ color: C.rust }}>
                 {isTakeaway ? `Takeaway` : `Table ${order.table_number}`}
+                {order.customer_name && <span className="font-normal text-sm ml-2" style={{ color: C.orange }}>· {order.customer_name}</span>}
               </p>
-              <p className="text-base" style={{ color: C.muted }}>{order.items.length} item{order.items.length > 1 ? "s" : ""} · {time}</p>
+              <p className="text-base" style={{ color: C.muted }}>
+                {order.items.length} item{order.items.length > 1 ? "s" : ""} · {time}
+                {order.customer_phone && <span className="ml-2">📞 {order.customer_phone}</span>}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2">

@@ -9,6 +9,7 @@ import CartDrawer from "@/app/_components/CartDrawer";
 import FlavourPicker from "@/app/_components/FlavourPicker";
 import PastaPicker from "@/app/_components/PastaPicker";
 import AddOnPicker, { ADDON_CONFIG } from "@/app/_components/AddOnPicker";
+import TakeawayForm from "@/app/_components/TakeawayForm";
 
 // Brown from the actual menu images: #B53A00 warm medium chocolate
 const BROWN = {
@@ -148,6 +149,24 @@ export default function MenuContent() {
   const isValidTable = isTakeaway || (tableNumber !== null && tableNumber >= 1 && tableNumber <= 8);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { addItem } = useCart();
+  // Takeaway customer info
+  const [customerName, setCustomerName]   = useState<string>("");
+  const [customerPhone, setCustomerPhone] = useState<string>("");
+  const [takeawayConfirmed, setTakeawayConfirmed] = useState(false);
+
+  // Show takeaway form first for takeaway scans
+  if (isTakeaway && !takeawayConfirmed) {
+    return (
+      <TakeawayForm
+        orderNum={orderNum ?? "1"}
+        onConfirm={(name, phone) => {
+          setCustomerName(name);
+          setCustomerPhone(phone);
+          setTakeawayConfirmed(true);
+        }}
+      />
+    );
+  }
 
   // Flavour picker state
   const [flavourItem, setFlavourItem] = useState<{ name: string; price: number | null; category: string } | null>(null);
@@ -248,7 +267,7 @@ export default function MenuContent() {
       </footer>
 
       {/* Cart Drawer */}
-      <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} isTakeaway={isTakeaway} orderNum={orderNum} />
+      <CartDrawer tableNumber={tableNumber} isValidTable={isValidTable} isTakeaway={isTakeaway} orderNum={orderNum} customerName={customerName} customerPhone={customerPhone} />
 
       {/* Flavour picker modal */}
       {flavourItem && (
