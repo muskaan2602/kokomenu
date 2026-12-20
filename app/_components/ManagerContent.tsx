@@ -98,7 +98,72 @@ export default function ManagerContent() {
     </button>
   );
 
-  // ── ORDER CARD ──
+  // ── PRINT BILL ──
+  const printBill = (order: Order) => {
+    const total = order.items.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0);
+    const isTakeaway = order.note?.startsWith("TAKEAWAY");
+    const time = new Date(order.created_at).toLocaleString("en-IN", {
+      day: "numeric", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit",
+    });
+    const itemRows = order.items.map(item =>
+      `<tr>
+        <td style="padding:6px 0;color:#5C1A00;">${item.name}</td>
+        <td style="padding:6px 0;text-align:center;color:#5C1A00;">${item.quantity}</td>
+        <td style="padding:6px 0;text-align:right;color:#8B2500;font-weight:bold;">${item.price ? `₹${item.price * item.quantity}` : "—"}</td>
+      </tr>`
+    ).join("");
+
+    const w = window.open("", "_blank");
+    if (!w) return;
+    w.document.write(`
+      <html>
+        <head>
+          <title>Bill - ${isTakeaway ? "Takeaway" : `Table ${order.table_number}`}</title>
+          <style>
+            * { margin:0; padding:0; box-sizing:border-box; }
+            body { font-family: 'Courier New', monospace; background:#fff; padding:20px; max-width:320px; margin:0 auto; }
+            .header { text-align:center; border-bottom:2px dashed #C4511A; padding-bottom:12px; margin-bottom:12px; }
+            .cafe-name { font-size:22px; font-weight:900; color:#8B2500; letter-spacing:2px; }
+            .cafe-sub { font-size:11px; color:#C4511A; margin-top:2px; letter-spacing:1px; }
+            .info { font-size:12px; color:#5C1A00; margin-bottom:12px; }
+            .info span { font-weight:bold; }
+            table { width:100%; border-collapse:collapse; margin-bottom:12px; }
+            th { font-size:11px; color:#C4511A; text-align:left; padding:4px 0; border-bottom:1px solid #EDD5A8; }
+            th:nth-child(2) { text-align:center; }
+            th:nth-child(3) { text-align:right; }
+            td { font-size:13px; }
+            .divider { border-top:1px dashed #C4511A; margin:8px 0; }
+            .total-row { display:flex; justify-content:space-between; font-size:16px; font-weight:900; color:#8B2500; padding:8px 0; border-top:2px solid #8B2500; }
+            .footer { text-align:center; margin-top:16px; font-size:11px; color:#C4511A; border-top:2px dashed #C4511A; padding-top:12px; }
+            @media print { body { padding:0; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div class="cafe-name">☕ KOKO</div>
+            <div class="cafe-sub">CAFE &amp; BAKERS</div>
+          </div>
+          <div class="info">
+            <div>${isTakeaway ? "🥡 <span>Takeaway Order</span>" : `Table: <span>${order.table_number}</span>`}</div>
+            <div>Date: <span>${time}</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+            <tbody>${itemRows}</tbody>
+          </table>
+          ${order.note && !order.note.startsWith("TAKEAWAY") ? `<div class="info">📝 Note: ${order.note}</div>` : ""}
+          <div class="total-row"><span>TOTAL</span><span>₹${total}</span></div>
+          <div class="footer">
+            <p>Thank you for visiting!</p>
+            <p style="margin-top:4px;">Koko Cafe &amp; Bakers</p>
+          </div>
+          <script>window.onload = () => { window.print(); }</script>
+        </body>
+      </html>
+    `);
+    w.document.close();
+  };
   const OrderCard = ({ order }: { order: Order }) => {
     const total = order.items.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0);
     const time  = new Date(order.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -142,18 +207,23 @@ export default function ManagerContent() {
           )}
         </div>
         {/* Actions */}
-        {isPending && (
-          <div className="flex gap-2 px-4 pb-4">
+        <div className="flex gap-2 px-4 pb-4">
+          {isPending && (
             <button onClick={() => markDone(order.id)}
               className="flex-1 py-2 rounded-xl text-base font-black"
               style={{ background: `linear-gradient(135deg, ${C.rust}, ${C.rustMid})`, color: C.bg }}>
               ✅ Mark Done
             </button>
-            <button onClick={() => deleteOrd(order.id)}
-              className="px-3 py-2 rounded-xl text-base font-bold"
-              style={{ background: "#FEE2E2", color: "#DC2626" }}>🗑</button>
-          </div>
-        )}
+          )}
+          <button onClick={() => printBill(order)}
+            className="flex-1 py-2 rounded-xl text-base font-bold"
+            style={{ background: "#FFF8F0", color: C.rust, border: `1px solid ${C.orange}50` }}>
+            🖨️ Print Bill
+          </button>
+          <button onClick={() => deleteOrd(order.id)}
+            className="px-3 py-2 rounded-xl text-base font-bold"
+            style={{ background: "#FEE2E2", color: "#DC2626" }}>🗑</button>
+        </div>
       </div>
     );
   };
