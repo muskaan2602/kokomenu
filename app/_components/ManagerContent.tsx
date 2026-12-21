@@ -166,38 +166,77 @@ export default function ManagerContent() {
     `);
     w.document.close();
   };
+  // ── LIVE TIMER HOOK ──
+  const useTimer = (createdAt: string) => {
+    const [elapsed, setElapsed] = useState(0);
+    useEffect(() => {
+      const calc = () => setElapsed(Math.floor((Date.now() - new Date(createdAt).getTime()) / 1000));
+      calc();
+      const id = setInterval(calc, 1000);
+      return () => clearInterval(id);
+    }, [createdAt]);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+    // Turn red after 15 mins
+    const isLate = elapsed > 900;
+    const isWarning = elapsed > 600;
+    return { display: `${m}:${String(s).padStart(2, "0")}`, isLate, isWarning };
+  };
+
   const OrderCard = ({ order }: { order: Order }) => {
+    const timer = useTimer(order.created_at);
     const total = order.items.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0);
     const time  = new Date(order.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
     const isTakeaway = order.note?.startsWith("TAKEAWAY");
     const isPending  = order.status === "pending";
+
+    // Colors: orange for dine-in, purple for takeaway
+    const cardColor = isTakeaway
+      ? { bg: "#F5F0FF", border: "#7C3AED50", header: "#F0EBFF", badge: "bg-purple-100 text-purple-700", accent: "#7C3AED", iconBg: "linear-gradient(135deg, #7C3AED, #6D28D9)" }
+      : { bg: "#FFF8F0", border: "#C4511A50", header: "#FFF0E8", badge: "bg-orange-100 text-orange-700", accent: "#C4511A", iconBg: `linear-gradient(135deg, ${C.rust}, ${C.rustMid})` };
+
     return (
       <div className="rounded-2xl overflow-hidden shadow-sm mb-4"
-           style={{ background: C.bgCard, border: `1px solid ${isPending ? C.orange + "40" : C.border}` }}>
+           style={{ background: isPending ? cardColor.bg : C.bgCard, border: `1px solid ${isPending ? cardColor.border : C.border}` }}>
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3"
-             style={{ background: isPending ? "#FFF8F0" : C.bg, borderBottom: `1px solid ${C.border}` }}>
+             style={{ background: isPending ? cardColor.header : C.bg, borderBottom: `1px solid ${C.border}` }}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg"
-                 style={{ background: `linear-gradient(135deg, ${C.rust}, ${C.rustMid})`, color: C.bg }}>
+            <div className="w-11 h-11 rounded-xl flex items-center justify-center font-black text-lg"
+                 style={{ background: isPending ? cardColor.iconBg : `linear-gradient(135deg, #999, #666)`, color: "#fff" }}>
               {isTakeaway ? "🥡" : order.table_number}
             </div>
             <div>
-              <p className="font-black text-base" style={{ color: C.rust }}>
-                {isTakeaway ? `Takeaway` : `Table ${order.table_number}`}
-                {order.customer_name && <span className="font-normal text-sm ml-2" style={{ color: C.orange }}>· {order.customer_name}</span>}
-              </p>
-              <p className="text-base" style={{ color: C.muted }}>
+              <div className="flex items-center gap-2">
+                <p className="font-black text-base" style={{ color: isPending ? cardColor.accent : C.muted }}>
+                  {isTakeaway ? "Takeaway" : `Table ${order.table_number}`}
+                </p>
+                {/* Type badge */}
+                <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${isTakeaway ? "bg-purple-100 text-purple-700" : "bg-orange-100 text-orange-700"}`}>
+                  {isTakeaway ? "🥡 Takeaway" : "🍽️ Dine-in"}
+                </span>
+              </div>
+              <p className="text-sm" style={{ color: C.muted }}>
                 {order.items.length} item{order.items.length > 1 ? "s" : ""} · {time}
-                {order.customer_phone && <span className="ml-2">📞 {order.customer_phone}</span>}
+                {order.customer_name && <span className="ml-2 font-semibold">· {order.customer_name}</span>}
+                {order.customer_phone && <span className="ml-1">📞 {order.customer_phone}</span>}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="font-black text-base" style={{ color: C.rust }}>₹{total}</span>
-            <span className={`text-base font-bold px-2.5 py-1 rounded-full ${isPending ? "bg-yellow-100 text-yellow-700" : "bg-green-100 text-green-700"}`}>
-              {isPending ? "Pending" : "Done"}
-            </span>
+          <div className="flex flex-col items-end gap-1">
+            <span className="font-black text-lg" style={{ color: C.rust }}>₹{total}</span>
+            {/* Live timer — only for pending */}
+            {isPending ? (
+              <span className="text-sm font-black px-2.5 py-0.5 rounded-full"
+                    style={{
+                      background: timer.isLate ? "#FEE2E2" : timer.isWarning ? "#FEF3C7" : "#F0FFF4",
+                      color: timer.isLate ? "#DC2626" : timer.isWarning ? "#D97706" : "#16A34A",
+                    }}>
+                ⏱ {timer.display}
+              </span>
+            ) : (
+              <span className="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-bold">✅ Done</span>
+            )}
           </div>
         </div>
         {/* Items */}
