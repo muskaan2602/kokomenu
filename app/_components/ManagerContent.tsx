@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { supabase, Order } from "@/app/_lib/supabase";
+import MenuManager from "@/app/_components/MenuManager";
 
 const C = {
   bg:        "#F5E6CC",
@@ -20,7 +21,7 @@ const C = {
 
 const MANAGER_PASSWORD = "KOKOCAFE1202";
 
-type NavItem = "dashboard" | "live-orders" | "takeaway";
+type NavItem = "dashboard" | "live-orders" | "takeaway" | "menu";
 
 export default function ManagerContent() {
   const [authed, setAuthed]   = useState(false);
@@ -434,6 +435,7 @@ export default function ManagerContent() {
           <NavLink id="dashboard"   icon="📊" label="Dashboard" />
           <NavLink id="live-orders" icon="🔴" label="Live Orders" />
           <NavLink id="takeaway"    icon="🥡" label="Takeaway Orders" />
+          <NavLink id="menu"        icon="📋" label="Menu" />
         </div>
 
         {/* Pending badge */}
@@ -506,6 +508,7 @@ export default function ManagerContent() {
         {nav === "dashboard"   && <DashboardView />}
         {nav === "live-orders" && <LiveOrdersView />}
         {nav === "takeaway"    && <TakeawayView />}
+        {nav === "menu"        && <MenuManager />}
       </main>
     </div>
   );

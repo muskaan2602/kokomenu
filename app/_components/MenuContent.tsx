@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { menuCategories, flavours, wraps, subs, mocktails, shakes, pizzas, burgers, salads, sandwiches, pastas, pastaAddOn, sides, desserts, chais } from "@/app/_lib/menuData";
 import { useCart } from "@/app/_lib/CartContext";
 import CartDrawer from "@/app/_components/CartDrawer";
@@ -10,6 +10,7 @@ import FlavourPicker from "@/app/_components/FlavourPicker";
 import PastaPicker from "@/app/_components/PastaPicker";
 import AddOnPicker, { ADDON_CONFIG } from "@/app/_components/AddOnPicker";
 import TakeawayForm from "@/app/_components/TakeawayForm";
+import { getUnavailableItems } from "@/app/_lib/supabase";
 
 // Brown from the actual menu images: #B53A00 warm medium chocolate
 const BROWN = {
@@ -149,6 +150,12 @@ export default function MenuContent() {
   const isValidTable = isTakeaway || (tableNumber !== null && tableNumber >= 1 && tableNumber <= 8);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { addItem } = useCart();
+  const [unavailable, setUnavailable] = useState<Set<string>>(new Set());
+
+  // Load unavailable items on mount
+  useEffect(() => {
+    getUnavailableItems().then(setUnavailable);
+  }, []);
   // Takeaway customer info
   const [customerName, setCustomerName]   = useState<string>("");
   const [customerPhone, setCustomerPhone] = useState<string>("");
@@ -255,7 +262,7 @@ export default function MenuContent() {
       {/* ── CATEGORY CONTENT ── */}
       <div className="relative z-10 max-w-xl mx-auto px-4 pt-6 pb-20"
            style={{ borderLeft: `1px solid ${BROWN.border}50`, borderRight: `1px solid ${BROWN.border}50` }}>
-        <CategorySection id={activeCategory} BROWN={BROWN} addItem={handleAddItem} />
+        <CategorySection id={activeCategory} BROWN={BROWN} addItem={handleAddItem} unavailable={unavailable} />
       </div>
 
       {/* Footer */}
@@ -304,7 +311,7 @@ export default function MenuContent() {
 }
 
 // ── CATEGORY SECTION — renders only the selected category ──
-function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<string, string>; addItem: (item: { name: string; price: number | null; category: string }) => void }) {
+function CategorySection({ id, BROWN, addItem, unavailable }: { id: string; BROWN: Record<string, string>; addItem: (item: { name: string; price: number | null; category: string }) => void; unavailable: Set<string> }) {
 
   // ── HOT COFFEE / CAFE FRAPPE / MATCHA / ICE TEA ──
   const drinkCat = menuCategories.find((c: import("@/app/_lib/menuData").MenuCategory) => c.id === id);
@@ -312,7 +319,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
     return (
       <div className="space-y-4">
         {drinkCat.items.map((item: import("@/app/_lib/menuData").MenuItem) => (
-          <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
+          <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={unavailable.has(`${id}::${item.name}`) ? undefined : () => addItem({ name: item.name, price: item.price, category: id })} soldOut={unavailable.has(`${id}::${item.name}`)} />
         ))}
         {drinkCat.flavourNote && (
           <div className="mt-4 rounded-xl p-4" style={{ background: '#FFF8F0', border: `1px solid ${BROWN.border}50` }}>
@@ -372,7 +379,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "mocktails") return (
     <div className="space-y-4">
       {[...mocktails].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((item: import("@/app/_lib/menuData").MocktailItem) => (
-        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
+        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={unavailable.has(`${id}::${item.name}`) ? undefined : () => addItem({ name: item.name, price: item.price, category: id })} soldOut={unavailable.has(`${id}::${item.name}`)} />
       ))}
     </div>
   );
@@ -381,7 +388,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "shakes") return (
     <div className="space-y-4">
       {[...shakes].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((item: import("@/app/_lib/menuData").ShakeItem) => (
-        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={() => addItem({ name: item.name, price: item.price, category: id })} />
+        <DrinkSimpleCard key={item.name} name={item.name} description={item.description} price={item.price} image={item.image} BROWN={BROWN} onAdd={unavailable.has(`${id}::${item.name}`) ? undefined : () => addItem({ name: item.name, price: item.price, category: id })} soldOut={unavailable.has(`${id}::${item.name}`)} />
       ))}
     </div>
   );
@@ -419,9 +426,9 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "pizzas") return (
     <div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-green-500" />Veg</p>
-      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
+      <div className="space-y-4 mb-6">{[...pizzas].filter((p: {isVeg:boolean}) => p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={unavailable.has(`pasta::${p.name}`) ? undefined : () => addItem({ name: p.name, price: p.price, category: id })} soldOut={unavailable.has(`pasta::${p.name}`)} />)}</div>
       <p className="text-[10px] font-black tracking-[0.3em] uppercase mb-3 flex items-center gap-2" style={{ color: BROWN.beige }}><span className="inline-block w-3 h-3 rounded-sm border-2 border-red-500" />Non-Veg</p>
-      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />)}</div>
+      <div className="space-y-4">{[...pizzas].filter((p: {isVeg:boolean}) => !p.isVeg).sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PizzaItem) => <VegNonVegCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} isVeg={p.isVeg} BROWN={BROWN} onAdd={unavailable.has(`pasta::${p.name}`) ? undefined : () => addItem({ name: p.name, price: p.price, category: id })} soldOut={unavailable.has(`pasta::${p.name}`)} />)}</div>
     </div>
   );
 
@@ -460,7 +467,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
     <div>
       <div className="space-y-4">
         {[...pastas].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((p: import("@/app/_lib/menuData").PastaItem) => (
-          <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={() => addItem({ name: p.name, price: p.price, category: id })} />
+          <DrinkSimpleCard key={p.name} name={p.name} description={p.description} price={p.price} image={p.image} BROWN={BROWN} onAdd={unavailable.has(`pasta::${p.name}`) ? undefined : () => addItem({ name: p.name, price: p.price, category: id })} soldOut={unavailable.has(`pasta::${p.name}`)} />
         ))}
       </div>
     </div>
@@ -480,7 +487,7 @@ function CategorySection({ id, BROWN, addItem }: { id: string; BROWN: Record<str
   if (id === "desserts") return (
     <div className="space-y-4">
       {[...desserts].sort((a, b) => (a.price ?? 0) - (b.price ?? 0)).map((d: import("@/app/_lib/menuData").DessertItem) => (
-        <DrinkSimpleCard key={d.name} name={d.name} description={d.description} price={d.price} image={d.image} BROWN={BROWN} onAdd={() => addItem({ name: d.name, price: d.price, category: id })} />
+        <DrinkSimpleCard key={d.name} name={d.name} description={d.description} price={d.price} image={d.image} BROWN={BROWN} onAdd={unavailable.has(`desserts::${d.name}`) ? undefined : () => addItem({ name: d.name, price: d.price, category: id })} soldOut={unavailable.has(`desserts::${d.name}`)} />
       ))}
     </div>
   );
@@ -667,13 +674,14 @@ function SubCard({ sub, BROWN, onAdd }: { sub: import("@/app/_lib/menuData").Sub
 }
 
 // ── SIMPLE DRINK CARD (Mocktails & Shakes) ──
-function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
+function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd, soldOut }: {
   name: string;
   description: string;
   price: number | null;
   image: string;
   BROWN: Record<string, string>;
   onAdd?: () => void;
+  soldOut?: boolean;
 }) {
   return (
     <div
@@ -706,7 +714,11 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
           </div>
           <div className="mt-3 flex items-end justify-between">
             <div className="inline-block">
-              {price !== null ? (
+              {soldOut ? (
+                <span className="text-sm font-black px-3 py-1 rounded-lg" style={{ background: "#FEE2E2", color: "#DC2626" }}>
+                  ❌ Sold Out
+                </span>
+              ) : price !== null ? (
                 <>
                   <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
                   <div className="h-[2px] rounded-full mt-0.5"
@@ -716,7 +728,7 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
                 <span className="text-xs italic" style={{ color: BROWN.muted }}>Price on request</span>
               )}
             </div>
-            {onAdd && (
+            {onAdd && !soldOut && (
               <button onClick={onAdd}
                 className="w-8 h-8 rounded-full flex items-center justify-center font-black text-lg transition-transform active:scale-90"
                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>
@@ -733,8 +745,8 @@ function DrinkSimpleCard({ name, description, price, image, BROWN, onAdd }: {
 }
 
 // ── VEG/NON-VEG CARD (Pizzas & Burgers) ──
-function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }: {
-  name: string; description: string; price: number; image: string; isVeg: boolean; BROWN: Record<string, string>; onAdd?: () => void;
+function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd, soldOut }: {
+  name: string; description: string; price: number; image: string; isVeg: boolean; BROWN: Record<string, string>; onAdd?: () => void; soldOut?: boolean;
 }) {
   return (
     <div className="relative overflow-hidden rounded-2xl"
@@ -757,11 +769,17 @@ function VegNonVegCard({ name, description, price, image, isVeg, BROWN, onAdd }:
             <p className="text-xs leading-relaxed line-clamp-2 mt-1" style={{ color: BROWN.text }}>{description}</p>
           </div>
           <div className="mt-3 flex items-end justify-between">
-            <div className="inline-block">
-              <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
-              <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
-            </div>
-            {onAdd && (
+            {soldOut ? (
+              <span className="text-sm font-black px-3 py-1 rounded-lg" style={{ background: "#FEE2E2", color: "#DC2626" }}>
+                ❌ Sold Out
+              </span>
+            ) : (
+              <div className="inline-block">
+                <span className="text-2xl font-black tracking-tight" style={{ color: BROWN.beige }}>₹{price}</span>
+                <div className="h-[2px] rounded-full mt-0.5" style={{ background: `linear-gradient(to right, ${BROWN.beige}, ${BROWN.beigeAlt}80, transparent)` }} />
+              </div>
+            )}
+            {onAdd && !soldOut && (
               <button onClick={onAdd}
                 className="w-8 h-8 rounded-full flex items-center justify-center font-black text-lg transition-transform active:scale-90"
                 style={{ background: `linear-gradient(135deg, ${BROWN.beige}, ${BROWN.beigeAlt})`, color: BROWN.bgDeep }}>

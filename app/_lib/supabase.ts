@@ -22,3 +22,9 @@ export interface Order {
   customer_name?: string | null;
   customer_phone?: string | null;
 }
+
+// Fetch unavailable item IDs from menu_status table
+export async function getUnavailableItems(): Promise<Set<string>> {
+  const { data } = await supabase.from("menu_status").select("id").eq("available", false);
+  return new Set((data || []).map((r: { id: string }) => r.id));
+}
