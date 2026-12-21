@@ -30,11 +30,30 @@ export default function ManagerContent() {
   const [loading, setLoading] = useState(false);
   const [nav, setNav]         = useState<NavItem>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [notifications, setNotifications] = useState<{ id: string; message: string; time: Date }[]>([]);
+  const [showNotifs, setShowNotifs] = useState(false);
+
+  const dismissNotif = (id: string) => setNotifications(n => n.filter(x => x.id !== id));
 
   const fetchOrders = useCallback(async () => {
     setLoading(true);
     const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
-    setOrders((data as Order[]) || []);
+    const newOrders = (data as Order[]) || [];
+    setOrders(prev => {
+      if (prev.length > 0 && newOrders.length > prev.length) {
+        const prevIds = new Set(prev.map(o => o.id));
+        const added = newOrders.filter(o => !prevIds.has(o.id) && o.status === "pending");
+        added.forEach(o => {
+          const tableAlreadyBusy = prev.some(p => p.table_number === o.table_number && p.status === "pending");
+          const isTakeaway = o.note?.startsWith("TAKEAWAY");
+          const msg = tableAlreadyBusy
+            ? isTakeaway ? `🥡 Takeaway added another order!` : `🔔 Table ${o.table_number} added more items!`
+            : isTakeaway ? `🥡 New takeaway order!` : `🍽️ New order — Table ${o.table_number}!`;
+          setNotifications(n => [{ id: o.id + Date.now(), message: msg, time: new Date() }, ...n].slice(0, 20));
+        });
+      }
+      return newOrders;
+    });
     setLoading(false);
   }, []);
 
@@ -435,7 +454,55 @@ export default function ManagerContent() {
       </aside>
 
       {/* ── MAIN CONTENT ── */}
-      <main className="flex-1 px-6 py-8 overflow-y-auto">
+      <main className="flex-1 px-6 py-8 overflow-y-auto relative">
+
+        {/* Bell notification button */}
+        <div className="absolute top-4 right-6 z-30">
+          <button onClick={() => setShowNotifs(!showNotifs)}
+            className="relative w-11 h-11 rounded-xl flex items-center justify-center transition-all"
+            style={{ background: C.bgCard, border: `1px solid ${C.border}` }}>
+            <span className="text-xl">🔔</span>
+            {notifications.length > 0 && (
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black text-white"
+                    style={{ background: "#DC2626" }}>
+                {notifications.length > 9 ? "9+" : notifications.length}
+              </span>
+            )}
+          </button>
+
+          {/* Notification dropdown */}
+          {showNotifs && (
+            <div className="absolute right-0 top-14 w-80 rounded-2xl shadow-xl overflow-hidden z-50"
+                 style={{ background: C.bgCard, border: `1px solid ${C.border}` }}>
+              <div className="flex items-center justify-between px-4 py-3"
+                   style={{ background: C.bg, borderBottom: `1px solid ${C.border}` }}>
+                <span className="font-black text-sm" style={{ color: C.rust }}>🔔 Notifications</span>
+                <button onClick={() => { setNotifications([]); setShowNotifs(false); }}
+                  className="text-xs font-bold" style={{ color: C.orange }}>Clear all</button>
+              </div>
+              {notifications.length === 0 ? (
+                <div className="px-4 py-6 text-center">
+                  <p className="text-sm" style={{ color: C.muted }}>No notifications</p>
+                </div>
+              ) : (
+                <div className="max-h-80 overflow-y-auto">
+                  {notifications.map((n, i) => (
+                    <div key={i} className="flex items-start justify-between px-4 py-3"
+                         style={{ borderBottom: `1px solid ${C.border}30` }}>
+                      <div>
+                        <p className="text-sm font-semibold" style={{ color: C.text }}>{n.message}</p>
+                        <p className="text-xs mt-0.5" style={{ color: C.muted }}>
+                          {n.time.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+                        </p>
+                      </div>
+                      <button onClick={() => dismissNotif(n.id)} className="text-sm ml-3 mt-0.5" style={{ color: C.muted }}>✕</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
         {nav === "dashboard"   && <DashboardView />}
         {nav === "live-orders" && <LiveOrdersView />}
         {nav === "takeaway"    && <TakeawayView />}
